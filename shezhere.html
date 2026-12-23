@@ -88,7 +88,7 @@ td.id{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:
 ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .revrow{font-family:var(--f-mono);font-size:.8rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="site.css"></head><body class="pg-shezhere">
+</style><link rel="stylesheet" href="site.css?v=261223130534"></head><body class="pg-shezhere">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html" aria-current=page>Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
@@ -98,7 +98,7 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
   <header class="top">
     <span class="mono muted">1-е Иткулово (Ямашево) · Бурзянская волость · сводное дело</span>
     <h1>Шежере Азаматовых</h1>
-    <p class="lede">Единое древо из всех собранных материалов: ревизских сказок 1816, 1834 и 1859 годов по Иткулову и Кинзябулатову, родословных схем по ревизиям, рукописного и расписных шежере, xmind-схемы, GEDCOM из MyHeritage, портала «Быуындар бәйләнеше», Книги памяти и ЦАМО. У каждого человека и каждой связи указаны источники и степень доказанности. О живущих показаны только имена.</p>
+    <p class="lede">Единое древо из всех собранных материалов: ревизских сказок 1816, 1834 и 1859 годов по Иткулову и Кинзябулатову, родословных схем по ревизиям, рукописного и расписных шежере, xmind-схемы, GEDCOM из MyHeritage, портала «Быуындар бәйләнеше», Книги памяти и ЦАМО. У каждого человека и каждой связи указаны источники и степень доказанности.</p>
     <div class="stats" id="stats"></div>
     <div class="legend" id="legend"></div>
   </header>
@@ -193,17 +193,17 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
   const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const chip=s=>s?`<span class="chip st-${esc(s)}">${esc(ST[s]||s)}</span>`:"";
   let D;
-  try{ D=await (await fetch("data/shezhere.json")).json(); }
-  catch(e){ document.getElementById("ex").innerHTML='<p>Не удалось загрузить данные древа (data/shezhere.json). Обновите страницу.</p>'; return; }
+  try{ D=await (await fetch("data/shezhere.json?v=261223130534")).json(); }
+  catch(e){ document.getElementById("ex").innerHTML='<p>Не удалось загрузить данные древа (data/shezhere.json?v=261223130534). Обновите страницу.</p>'; return; }
   const P=new Map(D.persons.map(p=>[p.id,p]));
   const par=new Map(), kids=new Map(), sp=new Map();
   for(const e of D.parents){ (par.get(e.c)||par.set(e.c,[]).get(e.c)).push(e); (kids.get(e.p)||kids.set(e.p,[]).get(e.p)).push(e); }
   for(const m of D.marriages){ for(const [a,b] of [[m.h,m.w],[m.w,m.h]]) (sp.get(a)||sp.set(a,[]).get(a)).push({id:b,...m}); }
   const yr=s=>{const m=String(s||"").match(/(1[5-9]\d\d|20\d\d)/);return m?+m[1]:null};
-  const life=p=>{ if(!p||p.l) return ""; const b=yr(p.b), d=yr(p.d); return (b||d)?`${b?(String(p.b).trim().startsWith("~")?"~":"")+b:"?"}–${d||""}`:""; };
+  const life=p=>{ if(!p) return ""; const b=yr(p.b), d=yr(p.d); return (b||d)?`${b?(String(p.b).trim().startsWith("~")?"~":"")+b:"?"}–${d||""}`:""; };
   const nm=id=>{const p=P.get(id);return p?p.n:"?"};
   const btn=(id,extra="")=>{const p=P.get(id); if(!p) return ""; const l=life(p);
-    return `<button class="pl${p.l?" liv":""}" type="button" data-go="${id}"><span>${esc(p.n)}</span>${l||extra?`<small>${esc(l)} ${extra}</small>`:""}</button>`;};
+    return `<button class="pl${p.l?" liv":""}" type="button" data-go="${id}"><span>${esc(p.n)}${p.l?" · живущий":""}</span>${l||extra?`<small>${esc(l)} ${extra}</small>`:""}</button>`;};
 
   // сводка
   const dead=D.persons.filter(p=>!p.l).length;
@@ -221,7 +221,7 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
     let h="";
     h+=`<div><div class="rowlabel">Родители</div><div class="row">${ps.length?ps.map(e=>btn(e.p,(e.r==="f"?"отец":"мать"))+"").join(""):'<span class="muted">не известны</span>'}</div>${ps.filter(e=>e.nt||e.st).map(e=>`<p class="relnote">${e.r==="f"?"Отец":"Мать"}: ${chip(e.st)} <span class="mono">${esc(e.src)}</span> ${esc(e.nt||"")}</p>`).join("")}</div>`;
     h+=`<div class="focus"><h3>${esc(p.n)}</h3>`;
-    if(p.l){ h+=`<p class="muted">Показано только имя: человек живёт сейчас или мог бы жить.</p>`; }
+    if(false){ h+=`<p class="muted">Показано только имя: человек живёт сейчас или мог бы жить.</p>`; }
     else{
       h+=`<div>${chip(p.st)}</div><dl class="kv">`;
       if(p.v) h+=`<dt>Варианты имени</dt><dd>${esc(p.v)}</dd>`;
@@ -283,4 +283,4 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
 </script>
 
 
-<script src="site.js"></script></body></html>
+<script src="site.js?v=261223130534"></script></body></html>
