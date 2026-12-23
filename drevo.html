@@ -1,0 +1,665 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Древо Азаматовых</title><meta name="description" content="Интерактивное родословное древо: Азаматовы, Хасановы, Сулеймановы, Хисматуллины из 1-го Иткулова и Кинзебулатова"><meta property="og:title" content="Древо Азаматовых"><meta property="og:description" content="Интерактивное родословное древо: Азаматовы, Хасановы, Сулеймановы, Хисматуллины из 1-го Иткулова и Кинзебулатова">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>
+/* Макет: рабочий стол шежере — полоса инструментов, слева холст древа (панорама и масштаб), справа карточка человека и форма правки. */
+:root{
+  --bg:#f1f4ef; --paper:#fbfcf9; --ink:#1d2a24; --muted:#5f6d65; --line:#cfd8d0; --edge:#8fa197;
+  --juniper:#1f5b45; --juniper-soft:#e1ece5; --kurai:#b8860b; --kurai-soft:#f5ebd0;
+  --ok:#2f6b3f; --warn:#9a5b00; --bad:#a3322a; --legend:#5b4b8a; --live:#7b8a82;
+  --f-display:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121916; --paper:#1a231f; --ink:#e3eae5; --muted:#9cafa4; --line:#2f3c36; --edge:#5d7066;
+  --juniper:#7cc4a3; --juniper-soft:#1e3128; --kurai:#e0b44a; --kurai-soft:#3a3018;
+  --ok:#7fc58f; --warn:#e0a54a; --bad:#ef8a80; --legend:#b4a5e6; --live:#7f8f87; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121916; --paper:#1a231f; --ink:#e3eae5; --muted:#9cafa4; --line:#2f3c36; --edge:#5d7066;
+  --juniper:#7cc4a3; --juniper-soft:#1e3128; --kurai:#e0b44a; --kurai-soft:#3a3018;
+  --ok:#7fc58f; --warn:#e0a54a; --bad:#ef8a80; --legend:#b4a5e6; --live:#7f8f87; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:1.7rem;color:var(--juniper)}
+.wrap{max-width:1500px;margin:0 auto;display:grid;gap:12px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.sub{color:var(--muted);font-size:.85rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 11px}
+button:hover{border-color:var(--juniper)}
+button.on{background:var(--juniper);color:var(--paper);border-color:var(--juniper)}
+button.pri{background:var(--juniper);color:var(--paper);border-color:var(--juniper)}
+button.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--kurai);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:.88rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:6px 9px;width:100%;min-width:0;box-sizing:border-box}
+textarea{min-height:70px;resize:vertical}
+label.f{display:grid;gap:3px;font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+.search{position:relative;flex:1 1 220px;min-width:0;max-width:340px}
+.hits{position:absolute;z-index:5;top:100%;left:0;right:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-top:4px;max-height:300px;overflow:auto;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 18%,transparent)}
+.hits button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.canvas{position:relative;height:min(78vh,860px);min-height:420px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.canvas svg{width:100%;height:100%;display:block;cursor:grab}
+.canvas svg.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:34px;height:34px;padding:0}
+.state{position:absolute;left:12px;top:10px;font-size:.8rem;color:var(--muted);background:var(--paper);padding:2px 8px;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.75rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0;max-height:min(78vh,860px);overflow:auto}
+.panel h2{font-size:1.35rem;color:var(--juniper)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:.88rem;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button{font-size:.8rem;padding:4px 9px}
+.rowlabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.form{display:grid;gap:9px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp-list{display:flex;flex-wrap:wrap;gap:6px}
+.sp-list span{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;font-size:.8rem}
+.sp-list button{padding:0 7px;border:0;font-size:.9rem}
+.note{font-size:.8rem;color:var(--muted)}
+.msg{font-size:.82rem;padding:8px 10px;border-radius:8px;background:var(--kurai-soft)}
+.mono{font-family:var(--f-mono);font-size:.78rem}
+.confirm{border:1px solid var(--bad);border-radius:8px;padding:10px;display:grid;gap:8px;font-size:.85rem}
+svg text{font-family:var(--f-body)}
+.n-name{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.n-yr{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}
+.n-box{fill:var(--paper);stroke:var(--edge);stroke-width:1}
+.n-sel .n-box{stroke:var(--kurai);stroke-width:2.5}
+.n-focus .n-box{fill:var(--juniper-soft);stroke:var(--juniper);stroke-width:2}
+.n-liv .n-box{stroke-dasharray:2 3}
+.n-ref .n-box{fill:var(--bg)}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.3}
+.edge-sp{stroke:var(--kurai);stroke-width:1.6}
+.more{font-size:11px;fill:var(--juniper);font-weight:600}
+.n-vov{font-size:13px;fill:var(--kurai);font-weight:700}
+.n-rep{font-size:12px;font-weight:700;fill:var(--legend)}
+.n-rep.shot{fill:var(--bad)}
+.repb{border-left:3px solid var(--legend);padding:6px 10px;background:color-mix(in srgb,var(--legend) 12%,transparent);border-radius:0 8px 8px 0;font-size:.85rem}
+.repb.shot{border-color:var(--bad)}
+.vov{border-left:3px solid var(--kurai);padding:6px 10px;background:var(--kurai-soft);border-radius:0 8px 8px 0;font-size:.85rem}
+.vlist{display:grid;gap:2px}
+.vlist button{text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.vlist .sub{font-size:.75rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style>#posterov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#posterov[hidden]{display:none!important}</style><link rel="stylesheet" href="site.css"></head><body class="pg-drevo">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html" aria-current=page>Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
+
+
+
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Древо Азаматовых</h1>
+      <div class="sub" id="sub">1-е Иткулово и Кинзябулатово · загрузка…</div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="bar">
+    <div class="search">
+      <input id="q" type="search" placeholder="Найти человека: Билал, Янузак, Хисматуллин…" autocomplete="off" aria-label="Найти человека">
+      <div class="hits" id="hits" hidden></div>
+    </div>
+    <div class="grp" role="group" aria-label="Вид">
+      <button id="m-hour" type="button" class="on">Предки и потомки</button>
+      <button id="m-desc" type="button">Только потомки</button>
+    </div>
+    <div class="grp">
+      <label class="sub" for="dA">Предков</label>
+      <select id="dA" style="width:auto"><option>2</option><option>3</option><option>4</option><option selected>6</option><option>8</option><option>12</option></select>
+      <label class="sub" for="dD">Потомков</label>
+      <select id="dD" style="width:auto"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option><option>15</option></select>
+    </div>
+    <div class="grp">
+      <button type="button" data-root="P001">Род Ямаша</button>
+      <button type="button" data-root="P200">Род Тайгына</button>
+      <button type="button" data-root="P302">Род Аликаша</button>
+      <button type="button" data-root="P400">Род Ишбулата</button>
+    </div>
+    <div class="grp">
+      <button id="posterb" type="button" title="Всё древо на одном полотне">🌳 Единое древо</button>
+      <button id="vovb" type="button" title="Список участников Великой Отечественной войны">★ Фронтовики</button>
+      <button id="repb" type="button" title="Список репрессированных">◆ Репрессированные</button>
+      <button id="add" type="button" hidden>+ Новый человек</button>
+      <button id="dlb" type="button" title="Скачать картинкой или редактируемой схемой" hidden>⬇ Скачать древо</button>
+      <button id="exp" type="button" hidden>Скачать JSON</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="canvas" id="cv">
+      <svg id="svg" role="img" aria-label="Родословное древо"><g id="vp"></g></svg>
+      <div class="state" id="state">Загрузка данных…</div>
+      <div class="zoom">
+        <button type="button" id="zi" aria-label="Приблизить">+</button>
+        <button type="button" id="zo" aria-label="Отдалить">−</button>
+        <button type="button" id="zf" aria-label="Вписать в окно" title="Вписать">⤢</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div>
+
+
+<div id="posterov" hidden>
+  <div style="display:flex;justify-content:flex-end;padding:6px 10px;gap:8px;align-items:center"><span class="sub">Единое древо</span><button id="posterx" type="button">Закрыть ✕</button></div>
+  <iframe id="posterif" title="Единое древо" style="flex:1;border:0;width:100%"></iframe>
+</div>
+<script>(function(){var D=fetch("data/tree.json").then(function(r){if(!r.ok)throw r.status;return r.json();});
+window.claude={use:async function(n){if(n==="user")return {can:async function(){return false;}};
+if(n==="downloads")return {save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},60000);}};
+if(n!=="db")return null;var d;try{d=await D;}catch(e){return null;}
+return {collection:function(){return {onSnapshot:function(f){setTimeout(function(){f({empty:false,metadata:{fromCache:false},docChanges:function(){return Object.keys(d.persons).map(function(id){return {type:"added",doc:{id:id,data:function(){return d.persons[id];}}};});}});},0);}};},doc:function(){return {onSnapshot:function(f){f({exists:true,data:function(){return d.meta;}});}};}};}};})();</script><script>
+(function(){
+  "use strict";
+  var ST={"strongly-corroborated":["надёжно (документы)","var(--ok)"],"corroborated":["подтверждено","var(--ok)"],"single-source":["один источник","var(--warn)"],"hypothesis":["гипотеза","var(--bad)"],"contradicted":["опровергнуто","var(--bad)"],"legend":["предание","var(--legend)"]};
+  var W=178,H=60,GX=16,GY=58,SPG=14;
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var P=new Map(), META=null, db=null, user=null, canWrite=false, dl=null;
+  var view={mode:"hour",focus:"P050",sel:"P050",dA:6,dD:3,editing:null};
+  try{var sv=JSON.parse(localStorage.getItem("drevo-view")||"null"); if(sv&&sv.focus){view.mode=sv.mode||view.mode;view.focus=sv.focus;view.sel=sv.focus;view.dA=sv.dA||6;view.dD=sv.dD||3;}}catch(e){}
+  function fromHash(){var h=location.hash.slice(1);return /^[\w-]+$/.test(h)?h:null;}
+  if(fromHash()){view.focus=view.sel=fromHash();}
+  function saveView(){try{localStorage.setItem("drevo-view",JSON.stringify({mode:view.mode,focus:view.focus,dA:view.dA,dD:view.dD}));}catch(e){}}
+
+  // ---------- helpers on data ----------
+  function yr(s){var m=String(s||"").match(/(1[5-9]\d\d|20\d\d)/);return m?+m[1]:null;}
+  function life(p){if(!p||p.l)return p&&p.l?"данные скрыты":"";var b=yr(p.b),d=yr(p.d);if(!b&&!d)return p.d?"† ?":"";var dp=/^\s*(после|до)/i.exec(p.d||"");return (b?(String(p.b).trim().charAt(0)==="~"?"~":"")+b:"?")+" – "+(d?(dp?(dp[1].toLowerCase()==="после"?"после ":"до ")+d:d):(p.d?"?":""));}
+  var kidsIdx=new Map();
+  function reindex(){kidsIdx=new Map();P.forEach(function(p,id){[p.f,p.m].forEach(function(par){if(par){if(!kidsIdx.has(par))kidsIdx.set(par,[]);kidsIdx.get(par).push(id);}});});}
+  function kids(id){var a=(kidsIdx.get(id)||[]).filter(function(k){return P.has(k);});a=Array.from(new Set(a));a.sort(function(x,y){return (yr(P.get(x).b)||9999)-(yr(P.get(y).b)||9999)||String(P.get(x).n).localeCompare(P.get(y).n);});return a;}
+  function spouses(id){var p=P.get(id);return p?(p.sp||[]).filter(function(s){return P.has(s);}):[];}
+  function nm(id){var p=P.get(id);return p?p.n:"?";}
+  function stc(s){return (ST[s]||["","var(--edge)"])[1];}
+
+  // ---------- layout ----------
+  function measureDesc(id,depth,maxD,seen){
+    if(seen.has(id))return {id:id,ref:true,w:W,uw:W,sp:[],kids:[],hidden:0};
+    seen.add(id);
+    var sp=spouses(id).slice(0,3), uw=W+sp.length*(W+SPG), all=kids(id), node={id:id,sp:sp,uw:uw,kids:[],hidden:0};
+    if(depth<maxD){node.kids=all.map(function(k){return measureDesc(k,depth+1,maxD,seen);});}else node.hidden=all.length;
+    var kw=node.kids.reduce(function(a,k){return a+k.w;},0)+Math.max(0,node.kids.length-1)*GX;
+    node.kw=kw; node.w=Math.max(uw,kw); return node;
+  }
+  function placeDesc(node,x0,y,out){
+    var cx=x0+node.w/2, px=cx-node.uw/2;
+    node.x=px; node.y=y;
+    out.nodes.push({id:node.id,x:px,y:y,ref:node.ref,hidden:node.hidden});
+    node.sp.forEach(function(s,i){var sx=px+(i+1)*(W+SPG);out.nodes.push({id:s,x:sx,y:y,spouse:true});out.edges.push({sp:true,x1:px+W+(i===0?0:(i)*(W+SPG)),y1:y+H/2,x2:sx,y2:y+H/2});});
+    if(node.kids.length){
+      var anchorX=node.sp.length?px+W+SPG/2:px+W/2, ky=y+H+GY, midY=y+H+GY/2;
+      var kx=x0+(node.w-node.kw)/2;
+      node.kids.forEach(function(k){placeDesc(k,kx,ky,out);var kc=k.x+W/2;out.edges.push({path:"M"+anchorX+","+(y+H)+" V"+midY+" H"+kc+" V"+ky});kx+=k.w+GX;});
+    }
+  }
+  function measureAnc(id,g,maxA,seen){
+    var p=P.get(id), node={id:id,par:[]};
+    if(p&&g<maxA&&!seen.has(id)){seen.add(id);[p.f,p.m].forEach(function(x){if(x&&P.has(x))node.par.push(measureAnc(x,g+1,maxA,seen));});}
+    var pw=node.par.reduce(function(a,k){return a+k.w;},0)+Math.max(0,node.par.length-1)*GX;
+    node.pw=pw; node.w=Math.max(W,pw); return node;
+  }
+  function placeAnc(node,x0,y,out,isRoot){
+    var cx=x0+node.w/2, nx=cx-W/2;
+    if(!isRoot)out.nodes.push({id:node.id,x:nx,y:y,anc:true});
+    if(node.par.length){
+      var py=y-H-GY, midY=y-GY/2, px=x0+(node.w-node.pw)/2;
+      var cs=[];
+      node.par.forEach(function(k){var kc=px+k.w/2;cs.push(kc);out.edges.push({path:"M"+cx+","+y+" V"+midY+" H"+kc+" V"+(py+H)});placeAnc(k,px,py,out,false);px+=k.w+GX;});
+      if(cs.length===2)out.edges.push({path:"M"+(cs[0]+W/2)+","+(py+H/2)+" H"+(cs[1]-W/2),sp:false,cls:"edge-sp"});
+    }
+    return cx;
+  }
+  function layout(){
+    var out={nodes:[],edges:[]};
+    if(!P.has(view.focus)){var first=P.keys().next();view.focus=first.done?null:first.value;}
+    if(!view.focus)return out;
+    var d=measureDesc(view.focus,0,view.mode==="desc"?view.dD:view.dD,new Set());
+    placeDesc(d,0,0,out);
+    if(view.mode==="hour"){
+      var a=measureAnc(view.focus,0,view.dA,new Set());
+      var focusCenter=d.x+W/2;
+      var tmp={nodes:[],edges:[]};
+      var rootC=placeAnc(a,0,0,tmp,true);
+      var dx=focusCenter-rootC;
+      tmp.nodes.forEach(function(n){n.x+=dx;out.nodes.push(n);});
+      tmp.edges.forEach(function(e){e.path=e.path.replace(/([MH])(-?[\d.]+)/g,function(_,c,v){return c+(+v+dx);});out.edges.push(e);});
+    }
+    return out;
+  }
+
+  // ---------- render svg ----------
+  var vp=document.getElementById("vp"), svg=document.getElementById("svg"), T={x:0,y:0,k:1}, bbox=null;
+  function applyT(){vp.setAttribute("transform","translate("+T.x+","+T.y+") scale("+T.k+")");}
+  function wrapName(s){s=String(s||"");if(s.length<=24)return [s,""];var cut=s.lastIndexOf(" ",24);if(cut<8)cut=24;var a=s.slice(0,cut),b=s.slice(cut).trim();if(b.length>25)b=b.slice(0,24)+"…";return [a,b];}
+  function render(fit){
+    var L=layout(), h=[];
+    L.edges.forEach(function(e){ if(e.sp)h.push('<line class="edge edge-sp" x1="'+e.x1+'" y1="'+e.y1+'" x2="'+e.x2+'" y2="'+e.y2+'"/>'); else h.push('<path class="edge'+(e.cls?" "+e.cls:"")+'" d="'+e.path+'"/>'); });
+    var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+    L.nodes.forEach(function(n){
+      var p=P.get(n.id); if(!p)return;
+      minX=Math.min(minX,n.x);minY=Math.min(minY,n.y);maxX=Math.max(maxX,n.x+W);maxY=Math.max(maxY,n.y+H);
+      var cls="node"+(n.id===view.focus&&!n.spouse&&!n.anc?" n-focus":"")+(n.id===view.sel?" n-sel":"")+(p.l?" n-liv":"")+(n.ref?" n-ref":"");
+      var nmL=wrapName(p.n), col=p.l?"var(--live)":stc(p.st), ly=life(p);
+      h.push('<g class="'+cls+'" data-id="'+esc(n.id)+'" transform="translate('+n.x+','+n.y+')" style="cursor:pointer" tabindex="0" role="button" aria-label="'+esc(p.n)+'">'
+        +'<rect class="n-box" width="'+W+'" height="'+H+'" rx="8"/>'
+        +'<rect x="0" y="0" width="5" height="'+H+'" rx="2" fill="'+col+'"'+(p.st==="hypothesis"||p.st==="legend"?' opacity=".6"':'')+'/>'
+        +'<text class="n-name" x="12" y="'+(nmL[1]?19:24)+'">'+esc(nmL[0])+'</text>'
+        +(nmL[1]?'<text class="n-name" x="12" y="34">'+esc(nmL[1])+'</text>':'')
+        +'<text class="n-yr" x="12" y="'+(nmL[1]?51:44)+'">'+esc(n.ref?"↗ уже на схеме":ly)+'</text>'
+        +(p.vov?'<text class="n-vov" x="'+(W-8)+'" y="'+(H-7)+'" text-anchor="end">★</text>':'')
+        +(p.rep?'<text class="n-rep'+(p.repk==="shot"?" shot":"")+'" x="'+(W-(p.vov?22:8))+'" y="'+(H-7)+'" text-anchor="end">◆</text>':'')
+        +(n.hidden?'<text class="more" x="'+(W-8-(p.vov?14:0)-(p.rep?14:0))+'" y="'+(H-7)+'" text-anchor="end">+'+n.hidden+' ↓</text>':'')
+        +'</g>');
+    });
+    vp.innerHTML=h.join("");
+    bbox=L.nodes.length?{x:minX,y:minY,w:maxX-minX,h:maxY-minY}:null;
+    if(fit)fitView(); else applyT();
+  }
+  function fitView(){
+    if(!bbox){applyT();return;}
+    var r=svg.getBoundingClientRect(), pad=30;
+    var k=Math.min((r.width-pad*2)/bbox.w,(r.height-pad*2)/bbox.h,1.1);k=Math.max(k,0.08);
+    T.k=k;T.x=(r.width-bbox.w*k)/2-bbox.x*k;T.y=(r.height-bbox.h*k)/2-bbox.y*k;
+    if(k<0.55){
+      var fp=vp.querySelector('.n-focus')||vp.querySelector('[data-id="'+CSS.escape(view.focus)+'"]');
+      if(fp){var m=/translate\(([-\d.]+),([-\d.]+)\)/.exec(fp.getAttribute("transform"));if(m){T.k=0.75;T.x=r.width/2-(+m[1]+W/2)*T.k;T.y=r.height*(view.mode==="desc"?0.18:0.5)-(+m[2]+H/2)*T.k;}}
+    }
+    applyT();
+  }
+  function zoomAt(f,cx,cy){var r=svg.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2;}var nk=Math.min(3,Math.max(0.05,T.k*f));T.x=cx-(cx-T.x)*nk/T.k;T.y=cy-(cy-T.y)*nk/T.k;T.k=nk;applyT();}
+  svg.addEventListener("wheel",function(e){e.preventDefault();var r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  var drag=null, pts=new Map();
+  svg.addEventListener("pointerdown",function(e){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){drag={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y,moved:false};}svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener("pointermove",function(e){
+    if(!pts.has(e.pointerId))return; var prev=pts.get(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){var a=Array.from(pts.values());var d1=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);var o=Array.from(pts.entries()).map(function(kv){return kv[0]===e.pointerId?prev:kv[1];});var d0=Math.hypot(o[0].x-o[1].x,o[0].y-o[1].y);if(d0>0){var r=svg.getBoundingClientRect();zoomAt(d1/d0,(a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top);}if(drag)drag.moved=true;return;}
+    if(!drag)return; var dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true;svg.classList.add("drag");} T.x=drag.tx+dx;T.y=drag.ty+dy;applyT();});
+  function endPtr(e){pts.delete(e.pointerId);svg.classList.remove("drag");if(pts.size===0){var wasDrag=drag&&drag.moved;var tgt=document.elementFromPoint(e.clientX,e.clientY);drag=null;if(!wasDrag&&tgt){var g=tgt.closest&&tgt.closest("[data-id]");if(g)select(g.getAttribute("data-id"));}}}
+  svg.addEventListener("pointerup",endPtr); svg.addEventListener("pointercancel",function(e){pts.delete(e.pointerId);drag=null;});
+  svg.addEventListener("dblclick",function(e){var g=e.target.closest&&e.target.closest("[data-id]");if(g)setFocus(g.getAttribute("data-id"));});
+  svg.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-id]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(g.getAttribute("data-id"));}});
+  document.getElementById("zi").onclick=function(){zoomAt(1.25);};
+  document.getElementById("zo").onclick=function(){zoomAt(0.8);};
+  document.getElementById("zf").onclick=fitView;
+
+  function select(id){view.sel=id;view.editing=null;view.list=false;render(false);panel();}
+  function setFocus(id){view.focus=id;view.sel=id;view.editing=null;view.list=false;saveView();try{history.replaceState(null,'','#'+id);}catch(e){}render(true);panel();}
+  window.addEventListener('hashchange',function(){var h=fromHash();if(h&&P.has(h))setFocus(h);});
+
+  // ---------- panel ----------
+  var pan=document.getElementById("panel");
+  function chip(s){if(!s||!ST[s])return "";return '<span class="chip" style="color:'+ST[s][1]+'">'+esc(ST[s][0])+'</span>';}
+  function pbtn(id,extra){var p=P.get(id);if(!p)return "";return '<button type="button" data-go="'+esc(id)+'">'+esc(p.n)+(extra?' <span class="sub">'+esc(extra)+'</span>':'')+'</button>';}
+  function panel(){
+    if(view.editing){form();return;}
+    if(view.list==="export"){exportPanel();return;}
+    if(view.list==="rep"){repList();return;}
+    if(view.list){vovList();return;}
+    var id=view.sel, p=P.get(id);
+    if(!p){pan.innerHTML='<p class="sub">Выберите человека на схеме: щелчок — карточка, двойной щелчок — сделать центром.</p>';return;}
+    var h='<div class="rowlabel">'+(p.l?"данные скрыты":"карточка")+'</div><h2>'+esc(p.n)+'</h2>';
+    if(!p.l)h+='<div>'+chip(p.st)+'</div>';
+    h+='<dl class="kv">';
+    if(p.v)h+='<dt>Варианты</dt><dd>'+esc(p.v)+'</dd>';
+    if(p.b)h+='<dt>Рождение</dt><dd>'+esc(p.b)+'</dd>';
+    if(p.d)h+='<dt>Смерть</dt><dd>'+esc(p.d)+'</dd>';
+    if(p.pl)h+='<dt>Место</dt><dd>'+esc(p.pl)+'</dd>';
+    if(p.src)h+='<dt>Источники</dt><dd class="mono">'+esc(p.src)+'</dd>';
+    if(p.nt)h+='<dt>Заметки</dt><dd>'+esc(p.nt)+'</dd>';
+    if(p.kf&&p.kf.length)h+='<dt>Ключевые факты</dt><dd>'+(Array.isArray(p.kf)?p.kf:[p.kf]).map(esc).join("<br>")+'</dd>';
+    if(p.pmv)h+='<dt>Первая мировая</dt><dd>'+esc(p.pmv)+'</dd>';
+    h+='</dl>';
+    if(p.rep)h+='<div class="repb'+(p.repk==="shot"?" shot":"")+'"><div class="rowlabel">◆ Политические репрессии</div>'+esc(p.rep)+(p.repu&&/^https:\/\//.test(p.repu)?' <a href="'+esc(p.repu)+'" target="_blank" rel="noopener">формуляр</a>':'')+'</div>';
+    if(p.vov)h+='<div class="vov"><div class="rowlabel">★ Участие в Великой Отечественной войне</div>'+esc(p.vov)+'</div>';
+    h+='<dl class="kv">';
+    var kk=META&&META.conflicts?META.conflicts.filter(function(k){return k.p===id;}):[];
+    kk.forEach(function(k){h+='<dt class="mono">'+esc(k.id)+'</dt><dd><b>'+esc(k.t)+'.</b> '+esc(k.d)+'</dd>';});
+    h+='</dl>';
+    h+='<div><div class="rowlabel">Родители</div><div class="rel">'+(p.f?pbtn(p.f,"отец"):"")+(p.m?pbtn(p.m,"мать"):"")+((!p.f&&!p.m)?'<span class="sub">не известны</span>':'')+'</div>';
+    if(p.f&&p.fst)h+='<p class="note">Отец: '+chip(p.fst)+' '+esc(p.fnt||"")+'</p>';
+    if(p.m&&p.mst)h+='<p class="note">Мать: '+chip(p.mst)+' '+esc(p.mnt||"")+'</p>';
+    h+='</div>';
+    var sp=spouses(id), ks=kids(id);
+    h+='<div><div class="rowlabel">Супруги</div><div class="rel">'+(sp.length?sp.map(function(s){return pbtn(s);}).join(""):'<span class="sub">не известны</span>')+'</div></div>';
+    h+='<div><div class="rowlabel">Дети ('+ks.length+')</div><div class="rel">'+(ks.length?ks.map(function(k){return pbtn(k,life(P.get(k)));}).join(""):'<span class="sub">не известны</span>')+'</div></div>';
+    h+='<div class="rel"><button type="button" class="pri" id="b-focus">Сделать центром</button>';
+    if(canWrite)h+='<button type="button" id="b-edit">Изменить</button><button type="button" id="b-af">+ отец</button><button type="button" id="b-am">+ мать</button><button type="button" id="b-as">+ супруг(а)</button><button type="button" id="b-ac">+ ребёнок</button>';
+    h+='</div>';
+    if(!canWrite)h+='<p class="note">Нашли ошибку или знаете больше? Напишите автору, контакт на главной странице.</p>';
+    pan.innerHTML=h;
+    document.getElementById("b-focus").onclick=function(){setFocus(id);};
+    if(canWrite){
+      document.getElementById("b-edit").onclick=function(){view.editing={id:id};panel();};
+      document.getElementById("b-af").onclick=function(){view.editing={id:null,link:{type:"parent",of:id,role:"f"},pre:{s:"M"}};panel();};
+      document.getElementById("b-am").onclick=function(){view.editing={id:null,link:{type:"parent",of:id,role:"m"},pre:{s:"F"}};panel();};
+      document.getElementById("b-as").onclick=function(){view.editing={id:null,link:{type:"spouse",of:id},pre:{s:p.s==="M"?"F":(p.s==="F"?"M":"U")}};panel();};
+      document.getElementById("b-ac").onclick=function(){var pre={};if(p.s==="F")pre.m=id;else pre.f=id;var s1=spouses(id);if(s1.length===1){var o=P.get(s1[0]);if(o&&o.s==="F"&&!pre.m)pre.m=s1[0];if(o&&o.s==="M"&&!pre.f)pre.f=s1[0];}view.editing={id:null,pre:pre};panel();};
+    }
+  }
+  pan.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){select(b.getAttribute("data-go"));var g=vp.querySelector('[data-id="'+CSS.escape(b.getAttribute("data-go"))+'"]');if(!g)setFocus(b.getAttribute("data-go"));}});
+
+  function vovList(){
+    var all=[];P.forEach(function(p,id){if(p.vov)all.push(id);});
+    var FT={ret:"вернулся",lost:"погиб / пропал",unk:"судьба ?"};
+    all.sort(function(a,b){return String(P.get(a).n).localeCompare(P.get(b).n,"ru");});
+    var linked=all.filter(function(id){var p=P.get(id);return p.f||p.m||kids(id).length||spouses(id).length;}), alone=all.filter(function(id){return linked.indexOf(id)<0;});
+    var cnt={ret:0,lost:0,unk:0};all.forEach(function(id){var f=P.get(id).vovf;cnt[FT[f]?f:"unk"]++;});
+    function row(id){var p=P.get(id);return '<button type="button" data-go="'+esc(id)+'"><span>'+esc(p.n)+' <span class="sub">'+esc(yr(p.b)||"")+'</span></span><span class="sub">'+esc(FT[p.vovf]||FT.unk)+'</span></button>';}
+    pan.innerHTML='<div class="rowlabel">Великая Отечественная война</div><h2>★ Фронтовики из 1-го Иткулова</h2>'
+      +'<p class="note">'+all.length+' человек по базе «Память народа»: вернулись '+cnt.ret+', погибли или пропали без вести '+cnt.lost+', судьба не ясна '+cnt.unk+'. Щелчок по имени открывает карточку.</p>'
+      +'<div><div class="rowlabel">Вписаны в родословие ('+linked.length+')</div><div class="vlist">'+linked.map(row).join("")+'</div></div>'
+      +'<div><div class="rowlabel">Пока без родственных связей ('+alone.length+')</div><p class="note">Если вы знаете отца или мать кого-то из списка, напишите автору сайта.</p><div class="vlist">'+alone.map(row).join("")+'</div></div>';
+  }
+  function repList(){
+    var all=[];P.forEach(function(p,id){if(p.rep)all.push(id);});
+    var KT={ex:"выслан(а)",shot:"расстрелян",jail:"арест, суд"};
+    all.sort(function(a,b){return String(P.get(a).n).localeCompare(P.get(b).n,"ru");});
+    var linked=all.filter(function(id){var p=P.get(id);return p.f||p.m||kids(id).length||spouses(id).length;}), alone=all.filter(function(id){return linked.indexOf(id)<0;});
+    var cnt={ex:0,shot:0,jail:0};all.forEach(function(id){var k=P.get(id).repk;cnt[KT[k]?k:"jail"]++;});
+    function row(id){var p=P.get(id);return '<button type="button" data-go="'+esc(id)+'"><span>'+esc(p.n)+' <span class="sub">'+esc(yr(p.b)||"")+'</span></span><span class="sub">'+esc(KT[p.repk]||KT.jail)+'</span></button>';}
+    pan.innerHTML='<div class="rowlabel">Политические репрессии</div><h2>◆ Репрессированные: Иткулово и соседние сёла</h2>'
+      +'<p class="note">'+all.length+' человек по «Открытому списку»: выселены на спецпоселение '+cnt.ex+', арестованы и осуждены '+cnt.jail+', расстреляны '+cnt.shot+'. Щелчок по имени открывает карточку.</p>'
+      +'<div><div class="rowlabel">Вписаны в родословие ('+linked.length+')</div><div class="vlist">'+linked.map(row).join("")+'</div></div>'
+      +'<div><div class="rowlabel">Пока без родственных связей ('+alone.length+')</div><div class="vlist">'+alone.map(row).join("")+'</div></div>';
+  }
+  document.getElementById("repb").onclick=function(){view.list="rep";view.editing=null;panel();};
+  var pif=document.getElementById("posterif"),pov=document.getElementById("posterov");
+  function sendPoster(){if(pov.hidden||!pif.contentWindow)return;var o={};P.forEach(function(v,k){o[k]=v;});try{pif.contentWindow.postMessage({type:"drevo-persons",persons:o},"*");}catch(e){}}
+  window.addEventListener("message",function(ev){if(ev.source===pif.contentWindow&&ev.data&&ev.data.type==="drevo-poster-ready")sendPoster();});
+  document.getElementById("posterb").onclick=function(){pov.hidden=false;if(!pif.getAttribute("src"))pif.setAttribute("src","poster.html");else sendPoster();};
+  document.getElementById("posterx").onclick=function(){pov.hidden=true;};
+  document.getElementById("vovb").onclick=function(){view.list=true;view.editing=null;panel();};
+
+  function optLabel(id){var p=P.get(id);return p?(p.n+" ("+(life(p)||"годы ?")+") · "+id):"";}
+  function idFromLabel(v){v=String(v||"").trim();if(!v)return "";var m=v.match(/·\s*([A-Za-z0-9_\-]+)\s*$/);if(m&&P.has(m[1]))return m[1];if(P.has(v))return v;return null;}
+  function form(){
+    var ed=view.editing, p=ed.id?P.get(ed.id):Object.assign({n:"",s:"U",b:"",d:"",pl:"",v:"",st:"hypothesis",src:"",nt:"",l:false,f:"",m:"",sp:[]},ed.pre||{});
+    var spl=(p.sp||[]).slice();
+    var h='<div class="rowlabel">'+(ed.id?"правка":"новый человек")+'</div><h2>'+(ed.id?esc(p.n):"Добавить человека")+'</h2>';
+    if(ed.link)h+='<p class="note">'+(ed.link.type==="parent"?(ed.link.role==="f"?"Отец":"Мать")+" для: ":"Супруг(а) для: ")+esc(nm(ed.link.of))+'</p>';
+    h+='<form class="form" id="frm" novalidate>'
+      +'<label class="f">Имя, отчество, фамилия<input id="e-n" required value="'+esc(p.n)+'"></label>'
+      +'<label class="f">Варианты написания<input id="e-v" value="'+esc(p.v||"")+'"></label>'
+      +'<div class="two"><label class="f">Пол<select id="e-s"><option value="M"'+(p.s==="M"?" selected":"")+'>мужской</option><option value="F"'+(p.s==="F"?" selected":"")+'>женский</option><option value="U"'+(p.s!=="M"&&p.s!=="F"?" selected":"")+'>не указан</option></select></label>'
+      +'<label class="f">Статус<select id="e-st">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(p.st===k?" selected":"")+'>'+ST[k][0]+'</option>';}).join("")+'</select></label></div>'
+      +'<div class="two"><label class="f">Рождение (как в источнике)<input id="e-b" value="'+esc(p.b||"")+'" placeholder="~1828 (6 лет в 1834)"></label>'
+      +'<label class="f">Смерть<input id="e-d" value="'+esc(p.d||"")+'"></label></div>'
+      +'<label class="f">Место<input id="e-pl" value="'+esc(p.pl||"")+'"></label>'
+      +'<label class="f">Источники (коды или описание)<input id="e-src" value="'+esc(p.src||"")+'" placeholder="S03;S04 или «рассказ бабушки»"></label>'
+      +'<label class="f">Заметки и факты<textarea id="e-nt">'+esc(p.nt||"")+'</textarea></label>'
+      +'<label class="f">Ключевые факты для единого древа (3–5, по одному в строке)<textarea id="e-kf" style="min-height:70px">'+esc(Array.isArray(p.kf)?p.kf.join("\n"):(p.kf||""))+'</textarea></label>'
+      +'<label class="f">Репрессии (арест, высылка, приговор, реабилитация)<textarea id="e-rep" style="min-height:50px">'+esc(p.rep||"")+'</textarea></label>'
+      +'<label class="f">Участие в Великой Отечественной войне (звание, призыв, судьба, награды)<textarea id="e-vov" style="min-height:50px">'+esc(p.vov||"")+'</textarea></label>'
+      +'<label class="f" style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="e-l" type="checkbox" style="width:auto"'+(p.l?" checked":"")+'> ныне живущий</label>'
+      +'<datalist id="plist">'+Array.from(P.keys()).map(function(k){return '<option value="'+esc(optLabel(k))+'"></option>';}).join("")+'</datalist>'
+      +'<label class="f">Отец<input id="e-f" list="plist" value="'+esc(p.f?optLabel(p.f):"")+'" placeholder="начните вводить имя"></label>'
+      +'<label class="f">Мать<input id="e-m" list="plist" value="'+esc(p.m?optLabel(p.m):"")+'" placeholder="начните вводить имя"></label>'
+      +'<div><div class="rowlabel">Супруги</div><div class="sp-list" id="e-spl"></div><div class="two" style="margin-top:6px"><input id="e-spadd" list="plist" placeholder="добавить супруга" aria-label="добавить супруга"><button type="button" id="e-spbtn">Добавить</button></div></div>'
+      +'<div id="e-msg"></div>'
+      +'<div class="rel"><button type="submit" class="pri" id="e-save">Сохранить</button><button type="button" id="e-cancel">Отмена</button>'+(ed.id?'<button type="button" class="danger" id="e-del">Удалить</button>':'')+'</div>'
+      +'<div id="e-conf"></div></form>';
+    pan.innerHTML=h;
+    function drawSp(){document.getElementById("e-spl").innerHTML=spl.length?spl.map(function(s,i){return '<span>'+esc(nm(s))+'<button type="button" data-rm="'+i+'" aria-label="убрать">×</button></span>';}).join(""):'<span class="sub" style="border:0">нет</span>';}
+    drawSp();
+    document.getElementById("e-spl").onclick=function(e){var b=e.target.closest("[data-rm]");if(b){spl.splice(+b.getAttribute("data-rm"),1);drawSp();}};
+    document.getElementById("e-spbtn").onclick=function(){var v=idFromLabel(document.getElementById("e-spadd").value);if(v&&v!==ed.id&&spl.indexOf(v)<0){spl.push(v);drawSp();document.getElementById("e-spadd").value="";}else msg("Выберите супруга из списка подсказок.");};
+    document.getElementById("e-cancel").onclick=function(){view.editing=null;panel();};
+    if(ed.id)document.getElementById("e-del").onclick=function(){
+      document.getElementById("e-conf").innerHTML='<div class="confirm">Удалить «'+esc(p.n)+'» из древа? Связи с родителями, детьми и супругами тоже будут убраны. Отменить нельзя.<div class="rel"><button type="button" class="danger" id="e-del2">Да, удалить</button><button type="button" id="e-del3">Нет</button></div></div>';
+      document.getElementById("e-del3").onclick=function(){document.getElementById("e-conf").innerHTML="";};
+      document.getElementById("e-del2").onclick=function(){removePerson(ed.id);};
+    };
+    function msg(t){document.getElementById("e-msg").innerHTML=t?'<div class="msg">'+esc(t)+'</div>':"";}
+    document.getElementById("frm").addEventListener("submit",function(e){
+      e.preventDefault();
+      var n=document.getElementById("e-n").value.trim(); if(!n){msg("Укажите имя.");return;}
+      var f=idFromLabel(document.getElementById("e-f").value), m=idFromLabel(document.getElementById("e-m").value);
+      if(f===null||m===null){msg("Отца и мать выберите из списка подсказок (или оставьте поле пустым).");return;}
+      var data={n:n,v:val("e-v"),s:val("e-s"),st:val("e-st"),b:val("e-b"),d:val("e-d"),pl:val("e-pl"),src:val("e-src"),nt:val("e-nt"),vov:val("e-vov"),rep:val("e-rep"),kf:val("e-kf").split("\n").map(function(x){return x.trim();}).filter(Boolean).slice(0,5),l:document.getElementById("e-l").checked,f:f||"",m:m||"",sp:spl};
+      save(ed,p,data,msg);
+    });
+  }
+  function val(id){return document.getElementById(id).value.trim();}
+
+  // ---------- writes ----------
+  var busy=false;
+  async function put(id,data){await db.collection("persons").doc(id).set(data);}
+  async function save(ed,old,data,msg){
+    if(busy)return; busy=true; document.getElementById("e-save").disabled=true; msg("Сохраняю…");
+    try{
+      var isNew=!ed.id, id=ed.id||("N"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+      var base=isNew?{o:"manual",fst:"",mst:"",fnt:"",mnt:""}:Object.assign({},old);
+      if(!isNew){ if(data.f!==old.f){base.fst=data.f?"single-source":"";base.fnt="";} if(data.m!==old.m){base.mst=data.m?"single-source":"";base.mnt="";} }
+      else { if(data.f){base.fst="single-source";} if(data.m){base.mst="single-source";} }
+      var doc=Object.assign(base,data,{upd:new Date().toISOString()});
+      await put(id,doc); P.set(id,doc);
+      var before=isNew?[]:(old.sp||[]);
+      var added=data.sp.filter(function(s){return before.indexOf(s)<0;}), removed=before.filter(function(s){return data.sp.indexOf(s)<0;});
+      if(ed.link&&ed.link.type==="spouse"&&added.indexOf(ed.link.of)<0&&data.sp.indexOf(ed.link.of)<0){doc.sp=data.sp.concat([ed.link.of]);await put(id,doc);added.push(ed.link.of);}
+      for(var i=0;i<added.length;i++){var o=P.get(added[i]);if(o&&(o.sp||[]).indexOf(id)<0){var od=Object.assign({},o,{sp:(o.sp||[]).concat([id])});await put(added[i],od);P.set(added[i],od);}}
+      for(var j=0;j<removed.length;j++){var r=P.get(removed[j]);if(r){var rd=Object.assign({},r,{sp:(r.sp||[]).filter(function(x){return x!==id;})});await put(removed[j],rd);P.set(removed[j],rd);}}
+      if(ed.link&&ed.link.type==="parent"){var c=P.get(ed.link.of);if(c){var cd=Object.assign({},c);cd[ed.link.role]=id;cd[ed.link.role+"st"]="single-source";cd[ed.link.role+"nt"]="";await put(ed.link.of,cd);P.set(ed.link.of,cd);}}
+      reindex(); view.editing=null; view.sel=id; render(false); panel();
+    }catch(err){ if(err&&err.code==="invalid_argument"){canWrite=false;} msg(err&&err.code==="quota_exceeded"?"База заполнена — удалите лишние записи.":"Не удалось сохранить ("+(err&&err.code||"ошибка")+"). Изменения не записаны."); }
+    finally{busy=false;var b=document.getElementById("e-save");if(b)b.disabled=false;}
+  }
+  async function removePerson(id){
+    if(busy)return; busy=true;
+    try{
+      var refs=[];P.forEach(function(p,k){if(k===id)return;var ch=false,d=Object.assign({},p);if(d.f===id){d.f="";d.fst="";d.fnt="";ch=true;}if(d.m===id){d.m="";d.mst="";d.mnt="";ch=true;}if((d.sp||[]).indexOf(id)>=0){d.sp=d.sp.filter(function(x){return x!==id;});ch=true;}if(ch)refs.push([k,d]);});
+      for(var i=0;i<refs.length;i++){await put(refs[i][0],refs[i][1]);P.set(refs[i][0],refs[i][1]);}
+      await db.collection("persons").doc(id).delete(); P.delete(id);
+      reindex(); if(view.focus===id)view.focus=refs.length?refs[0][0]:"P050"; view.sel=view.focus; view.editing=null; render(true); panel();
+    }catch(err){var c=document.getElementById("e-conf");if(c)c.innerHTML='<div class="msg">Не удалось удалить ('+esc(err&&err.code||"ошибка")+').</div>';}
+    finally{busy=false;}
+  }
+
+  // ---------- export: PNG, SVG, draw.io, XMind ----------
+  var XO={mode:null,dA:6,dD:3,years:true,status:true,marks:true,title:"",scale:2,bg:"white"};
+  var XC={paper:"#ffffff",ink:"#1d2a24",muted:"#5f6d65",edge:"#8fa197",kurai:"#b8860b",live:"#7b8a82",focus:"#e1ece5",juniper:"#1f5b45",legend:"#5b4b8a",bad:"#a3322a"};
+  var XST={"strongly-corroborated":"#2f6b3f","corroborated":"#2f6b3f","single-source":"#9a5b00","hypothesis":"#a3322a","contradicted":"#a3322a","legend":"#5b4b8a"};
+  function xmlA(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\n/g,"&#10;");}
+  function xTitle(){var fp=P.get(view.focus);return XO.title||("Древо: "+(fp?fp.n:""));}
+  function xLayout(){var s={m:view.mode,a:view.dA,d:view.dD};view.mode=XO.mode;view.dA=XO.dA;view.dD=XO.dD;try{return layout();}finally{view.mode=s.m;view.dA=s.a;view.dD=s.d;}}
+  function xBounds(L){var b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};L.nodes.forEach(function(n){b.x0=Math.min(b.x0,n.x);b.y0=Math.min(b.y0,n.y);b.x1=Math.max(b.x1,n.x+W);b.y1=Math.max(b.y1,n.y+H);});if(!L.nodes.length)b={x0:0,y0:0,x1:W,y1:H};return b;}
+  function xFocus(n){return n.id===view.focus&&!n.spouse&&!n.anc;}
+  function xStroke(p){return XO.status?(p.l?XC.live:(XST[p.st]||XC.edge)):XC.edge;}
+  function xFile(ext){var b=xTitle().replace(/[\\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim().slice(0,90)||"Древо";return b+"."+ext;}
+  function buildSVG(L,extra){
+    var b=xBounds(L),pad=30,th=xTitle()?46:0,foot=24,w=Math.ceil(b.x1-b.x0+pad*2),h=Math.ceil(b.y1-b.y0+pad*2+th+foot),ox=pad-b.x0,oy=pad+th-b.y0,o=[];
+    o.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"'+(extra||"")+'>');
+    if(XO.bg==="white")o.push('<rect width="100%" height="100%" fill="'+XC.paper+'"/>');
+    if(th)o.push('<text x="'+pad+'" y="'+(pad+24)+'" font-family="Georgia, \'Times New Roman\', serif" font-size="24" font-weight="700" fill="'+XC.juniper+'">'+esc(xTitle())+'</text>');
+    o.push('<g transform="translate('+ox+','+oy+')" font-family="Arial, Helvetica, sans-serif">');
+    L.edges.forEach(function(e){
+      if(e.sp)o.push('<line x1="'+e.x1+'" y1="'+e.y1+'" x2="'+e.x2+'" y2="'+e.y2+'" stroke="'+XC.kurai+'" stroke-width="1.6"/>');
+      else o.push('<path d="'+e.path+'" fill="none" stroke="'+(e.cls?XC.kurai:XC.edge)+'" stroke-width="'+(e.cls?1.6:1.3)+'"/>');
+    });
+    L.nodes.forEach(function(n){
+      var p=P.get(n.id);if(!p)return;var nmL=wrapName(p.n),f=xFocus(n),yrT=n.ref?"↗ уже на схеме":life(p);
+      o.push('<g transform="translate('+n.x+','+n.y+')">'
+        +'<rect width="'+W+'" height="'+H+'" rx="8" fill="'+(f?XC.focus:XC.paper)+'" stroke="'+(f?XC.juniper:XC.edge)+'" stroke-width="'+(f?2:1)+'"'+(p.l?' stroke-dasharray="2 3"':'')+'/>'
+        +(XO.status?'<rect width="5" height="'+H+'" rx="2" fill="'+xStroke(p)+'"'+(p.st==="hypothesis"||p.st==="legend"?' opacity=".6"':'')+'/>':'')
+        +'<text x="12" y="'+(nmL[1]?19:(XO.years?24:34))+'" font-size="12.5" font-weight="700" fill="'+XC.ink+'">'+esc(nmL[0])+'</text>'
+        +(nmL[1]?'<text x="12" y="34" font-size="12.5" font-weight="700" fill="'+XC.ink+'">'+esc(nmL[1])+'</text>':'')
+        +(XO.years&&yrT?'<text x="12" y="'+(nmL[1]?51:44)+'" font-size="11" fill="'+XC.muted+'" font-family="Consolas, \'Courier New\', monospace">'+esc(yrT)+'</text>':'')
+        +(XO.marks&&p.vov?'<text x="'+(W-8)+'" y="'+(H-7)+'" text-anchor="end" font-size="13" font-weight="700" fill="'+XC.kurai+'">★</text>':'')
+        +(XO.marks&&p.rep?'<text x="'+(W-(XO.marks&&p.vov?22:8))+'" y="'+(H-7)+'" text-anchor="end" font-size="12" font-weight="700" fill="'+(p.repk==="shot"?XC.bad:XC.legend)+'">◆</text>':'')
+        +(n.hidden?'<text x="'+(W-8-(XO.marks&&p.vov?14:0)-(XO.marks&&p.rep?14:0))+'" y="'+(H-7)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+XC.juniper+'">+'+n.hidden+' ↓</text>':'')
+        +'</g>');
+    });
+    o.push('</g>');
+    var d=new Date(),ds=("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear();
+    o.push('<text x="'+pad+'" y="'+(h-10)+'" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="'+XC.muted+'">Древо Азаматовых · выгрузка '+ds+(XO.status?' · цвет полосы: зелёный — подтверждено документами, оранжевый — один источник, красный — гипотеза, фиолетовый — предание':'')+'</text>');
+    o.push('</svg>');
+    return {svg:o.join(""),w:w,h:h};
+  }
+  async function toPNG(s){
+    var sc=Math.min(XO.scale,16000/s.w,16000/s.h,Math.sqrt(120e6/(s.w*s.h)));
+    var url=URL.createObjectURL(new Blob([s.svg],{type:"image/svg+xml;charset=utf-8"})),img=new Image();
+    try{await new Promise(function(res,rej){img.onload=res;img.onerror=function(){rej({code:"render"});};img.src=url;});
+      var c=document.createElement("canvas");c.width=Math.max(1,Math.round(s.w*sc));c.height=Math.max(1,Math.round(s.h*sc));
+      var g=c.getContext("2d");if(XO.bg==="white"){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);}g.drawImage(img,0,0,c.width,c.height);
+      var blob=await new Promise(function(res){c.toBlob(res,"image/png");});if(!blob)throw {code:"render"};
+      return {blob:blob,sc:sc,w:c.width,h:c.height};
+    }finally{URL.revokeObjectURL(url);}
+  }
+  function buildDrawio(L){
+    var b=xBounds(L),ox=20-b.x0,oy=70-b.y0,first=new Map(),cells=[],i=0;
+    cells.push('<mxCell id="title" value="'+xmlA(esc(xTitle()))+'" style="text;html=1;fontSize=22;fontStyle=1;fontColor='+XC.juniper+';align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="20" y="14" width="900" height="40" as="geometry"/></mxCell>');
+    L.nodes.forEach(function(n){
+      var p=P.get(n.id);if(!p)return;var cid="n"+(i++);if(!n.ref&&!first.has(n.id))first.set(n.id,cid);
+      var yt=n.ref?"↗ уже на схеме":life(p);
+      var val='<b>'+esc(p.n)+'</b>'+(XO.marks&&(p.vov||p.rep)?' '+(p.vov?'★':'')+(p.rep?'◆':''):'')+(XO.years&&yt?'<br><font style="font-size:10px" color="'+XC.muted+'">'+esc(yt)+'</font>':'')+(n.hidden?'<br><font style="font-size:10px" color="'+XC.juniper+'">ещё потомков: '+n.hidden+'</font>':'');
+      var f=xFocus(n);
+      var st="rounded=1;whiteSpace=wrap;html=1;arcSize=10;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor="+XC.ink+";fillColor="+(f?XC.focus:XC.paper)+";strokeColor="+(f?XC.juniper:xStroke(p))+";strokeWidth="+(f||XO.status?2:1)+(p.l?";dashed=1":"")+";";
+      var tip=p.l?"":[p.b?"Рождение: "+p.b:"",p.d?"Смерть: "+p.d:"",p.pl?"Место: "+p.pl:"",p.src?"Источники: "+p.src:""].filter(Boolean).join("\n");
+      cells.push('<UserObject id="'+cid+'" label="'+xmlA(val)+'"'+(tip?' tooltip="'+xmlA(tip)+'"':'')+' drevoId="'+xmlA(n.id)+'"><mxCell style="'+st+'" vertex="1" parent="1"><mxGeometry x="'+(n.x+ox)+'" y="'+(n.y+oy)+'" width="'+W+'" height="'+H+'" as="geometry"/></mxCell></UserObject>');
+    });
+    var k=0;
+    first.forEach(function(cid,id){
+      var p=P.get(id),par=(p.f&&first.has(p.f))?p.f:((p.m&&first.has(p.m))?p.m:null);
+      if(par)cells.push('<mxCell id="e'+(k++)+'" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor='+XC.edge+';strokeWidth=1.3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="'+first.get(par)+'" target="'+cid+'"><mxGeometry relative="1" as="geometry"/></mxCell>');
+      spouses(id).forEach(function(s){if(first.has(s)&&id<s)cells.push('<mxCell id="e'+(k++)+'" style="endArrow=none;html=1;strokeColor='+XC.kurai+';strokeWidth=2;" edge="1" parent="1" source="'+cid+'" target="'+first.get(s)+'"><mxGeometry relative="1" as="geometry"/></mxCell>');});
+    });
+    return '<mxfile host="Drevo Azamatovykh" type="device"><diagram id="drevo" name="'+xmlA(xTitle().slice(0,60))+'"><mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="0" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'+cells.join("")+'</root></mxGraphModel></diagram></mxfile>';
+  }
+  var CRCT=null;
+  function crc32(u){if(!CRCT){CRCT=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var j=0;j<8;j++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRCT[n]=c>>>0;}}var x=0xFFFFFFFF;for(var i=0;i<u.length;i++)x=CRCT[(x^u[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;}
+  function zipBytes(files){
+    var enc=new TextEncoder(),parts=[],cd=[],off=0;
+    files.forEach(function(f){
+      var name=enc.encode(f.name),data=typeof f.data==="string"?enc.encode(f.data):f.data,crc=crc32(data);
+      var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+      parts.push(new Uint8Array(h.buffer),name,data);
+      var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+      cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length;
+    });
+    var cs=cd.reduce(function(a,x){return a+x.length;},0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+    var all=parts.concat(cd,[new Uint8Array(e.buffer)]),len=all.reduce(function(a,x){return a+x.length;},0),out=new Uint8Array(len),pos=0;
+    all.forEach(function(x){out.set(x,pos);pos+=x.length;});return out;
+  }
+  function buildXmind(){
+    var xid=0,seen=new Set();
+    function lbl(p,id){var sp=spouses(id).map(nm);return p.n+(XO.years&&life(p)?" ("+life(p)+")":"")+(XO.marks&&(p.vov||p.rep)?" "+(p.vov?"★":"")+(p.rep?"◆":""):"")+(sp.length?"  ∞ "+sp.join(", "):"");}
+    function topic(id,title){var p=P.get(id),t={id:"t"+(xid++),"class":"topic",title:title};if(p&&!p.l){var nt=[p.b?"Рождение: "+p.b:"",p.d?"Смерть: "+p.d:"",p.pl?"Место: "+p.pl:"",p.src?"Источники: "+p.src:"",p.nt||""].filter(Boolean).join("\n");if(nt)t.notes={plain:{content:nt.slice(0,4000)}};}return t;}
+    function desc(id,depth){var p=P.get(id),t=topic(id,lbl(p,id));if(seen.has(id)){t.title+=" (см. выше)";return t;}seen.add(id);var ks=kids(id);
+      if(ks.length&&depth<XO.dD)t.children={attached:ks.map(function(k){return desc(k,depth+1);})};else if(ks.length)t.title+=" (+"+ks.length+" детей)";return t;}
+    function anc(id,g,role){var p=P.get(id),t=topic(id,role+": "+lbl(p,id)),ch=[];if(g<XO.dA){if(p.f&&P.has(p.f))ch.push(anc(p.f,g+1,"отец"));if(p.m&&P.has(p.m))ch.push(anc(p.m,g+1,"мать"));}if(ch.length)t.children={attached:ch};return t;}
+    var root=desc(view.focus,0);root.structureClass="org.xmind.ui.logic.right";
+    if(XO.mode==="hour"){var fp=P.get(view.focus),a=[];if(fp.f&&P.has(fp.f))a.push(anc(fp.f,1,"отец"));if(fp.m&&P.has(fp.m))a.push(anc(fp.m,1,"мать"));
+      if(a.length){root.children=root.children||{attached:[]};root.children.attached.unshift({id:"t"+(xid++),"class":"topic",title:"Предки",children:{attached:a}});}}
+    var content=[{id:"sheet1","class":"sheet",title:xTitle().slice(0,80),rootTopic:root}];
+    var xm=zipBytes([{name:"content.json",data:JSON.stringify(content)},{name:"metadata.json",data:JSON.stringify({creator:{name:"Drevo Azamatovykh",version:"1.0"}})},{name:"manifest.json",data:JSON.stringify({"file-entries":{"content.json":{},"metadata.json":{}}})}]);
+    return zipBytes([{name:xFile("xmind"),data:xm},{name:"Прочитайте.txt",data:"Файл .xmind открывается в программе XMind (xmind.app): это карта, где у каждого человека — свой узел, в заметках — даты и источники.\r\n"}]);
+  }
+  function xRead(){var g=function(id){return document.getElementById(id);};XO.title=g("x-title").value.trim();XO.mode=g("x-mode").value;XO.dA=+g("x-dA").value;XO.dD=+g("x-dD").value;XO.scale=+g("x-scale").value;XO.years=g("x-years").checked;XO.status=g("x-status").checked;XO.marks=g("x-marks").checked;XO.bg=g("x-bg").checked?"white":"none";}
+  function xInfo(){var L=xLayout(),b=xBounds(L),ids=new Set(L.nodes.map(function(n){return n.id;}));var w=Math.round(b.x1-b.x0+60),h=Math.round(b.y1-b.y0+130);
+    var sc=Math.min(XO.scale,16000/w,16000/h,Math.sqrt(120e6/(w*h)));
+    var el=document.getElementById("x-info");if(el)el.textContent="На схеме "+ids.size+" чел. · размер схемы ≈ "+w+" × "+h+" точек."+(sc<XO.scale-0.01?(" Схема очень большая: браузер сохранит PNG только с уменьшением до ×"+sc.toFixed(2)+(sc<0.8?", имена будут мелкими. Для такой схемы берите SVG или draw.io либо уменьшите число поколений.":"."))
+      :(" PNG: "+Math.round(w*XO.scale)+" × "+Math.round(h*XO.scale)+" точек."));}
+  function exportPanel(){
+    if(XO.mode===null){XO.mode=view.mode;XO.dA=view.dA;XO.dD=view.dD;}
+    var fp=P.get(view.focus),opt=function(a,c){return a.map(function(v){return '<option value="'+v+'"'+(String(v)===String(c)?' selected':'')+'>'+v+'</option>';}).join("");};
+    var cb=function(id,on,t){return '<label class="f" style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="'+id+'" type="checkbox" style="width:auto"'+(on?" checked":"")+'> '+t+'</label>';};
+    pan.innerHTML='<div class="rowlabel">выгрузка</div><h2>Скачать древо</h2>'
+      +'<p class="note">Центр схемы: <b>'+esc(fp?fp.n:"—")+'</b>. Чтобы выгрузить ветвь другого человека, найдите его через поиск или дважды щёлкните по нему на схеме, потом снова нажмите «⬇ Скачать древо».</p>'
+      +'<form class="form" id="xf" novalidate>'
+      +'<label class="f">Заголовок<input id="x-title" value="'+esc(xTitle())+'"></label>'
+      +'<div class="two"><label class="f">Что показать<select id="x-mode"><option value="hour"'+(XO.mode==="hour"?" selected":"")+'>предки и потомки</option><option value="desc"'+(XO.mode==="desc"?" selected":"")+'>только потомки</option></select></label>'
+      +'<label class="f">Поколений предков<select id="x-dA">'+opt([1,2,3,4,6,8,12],XO.dA)+'</select></label></div>'
+      +'<div class="two"><label class="f">Поколений потомков<select id="x-dD">'+opt([1,2,3,5,8,15],XO.dD)+'</select></label>'
+      +'<label class="f">Чёткость PNG<select id="x-scale"><option value="1"'+(XO.scale===1?" selected":"")+'>обычная (×1)</option><option value="2"'+(XO.scale===2?" selected":"")+'>для экрана и печати A4 (×2)</option><option value="3"'+(XO.scale===3?" selected":"")+'>для плаката (×3)</option></select></label></div>'
+      +cb("x-years",XO.years,"годы жизни")+cb("x-status",XO.status,"цвет достоверности (полоса слева)")+cb("x-marks",XO.marks,"значки ★ фронтовик и ◆ репрессирован")+cb("x-bg",XO.bg==="white","белый фон (иначе прозрачный)")
+      +'<p class="note" id="x-info"></p>'
+      +'<div class="rowlabel">Скачать как</div>'
+      +'<div class="rel"><button type="button" class="pri" data-x="png">Картинка PNG</button><button type="button" data-x="svg">Картинка SVG</button><button type="button" data-x="drawio">Схема draw.io</button><button type="button" data-x="xmind">Карта XMind</button></div>'
+      +'<p class="note"><b>PNG</b> — обычная картинка для телефона, мессенджера и печати. <b>SVG</b> — векторная картинка: не теряет чёткость при увеличении. <b>Схема draw.io</b> (файл .drawio.svg) — редактируемая: откройте её на app.diagrams.net или в программе draw.io, каждый человек там отдельный блок, блоки и линии можно двигать и подписывать. <b>XMind</b> — в архиве .zip лежит карта .xmind для программы XMind, в заметках узлов — даты и источники.</p>'
+      +'<div id="x-msg"></div></form>'
+      +'<div class="rel"><button type="button" id="x-back">Назад к карточке</button></div>';
+    var frm=document.getElementById("xf");
+    frm.addEventListener("change",function(){xRead();xInfo();});
+    frm.addEventListener("click",function(e){var b=e.target.closest("[data-x]");if(b)doExport(b.getAttribute("data-x"),b);});
+    document.getElementById("x-back").onclick=function(){view.list=false;panel();};
+    xInfo();
+  }
+  var xBusy=false;
+  async function doExport(fmt,btn){
+    if(xBusy||!dl)return;xBusy=true;xRead();
+    var m=document.getElementById("x-msg"),say=function(t){if(m)m.innerHTML=t?'<div class="msg">'+esc(t)+'</div>':"";};
+    say("Готовлю файл…");btn.disabled=true;
+    try{
+      var L=xLayout(),file,data,extra="";
+      if(fmt==="png"){var s=buildSVG(L),r=await toPNG(s);file=xFile("png");data=r.blob;if(r.sc<XO.scale-0.01)extra=" Схема очень большая, поэтому чёткость уменьшена до ×"+r.sc.toFixed(1)+". Для крупных схем лучше SVG или draw.io.";}
+      else if(fmt==="svg"){file=xFile("svg");data=buildSVG(L).svg;}
+      else if(fmt==="drawio"){var mx=buildDrawio(L);file=xFile("drawio.svg");data=buildSVG(L,' content="'+xmlA(mx)+'"').svg;}
+      else{file=xFile("zip");data=buildXmind();}
+      await dl.save({filename:file,data:data});
+      say("Файл «"+file+"» передан на сохранение."+extra);
+    }catch(err){
+      var c=err&&err.code;
+      say(c==="declined"?"Сохранение отменено.":c==="rate_limited"?"Предыдущее окно сохранения ещё открыто — подождите немного и нажмите снова.":c==="render"?"Не удалось нарисовать картинку: схема слишком большая. Уменьшите число поколений или скачайте SVG.":c==="host_unavailable"?"В этом приложении сохранять файлы нельзя — откройте древо в браузере на компьютере.":"Не удалось сохранить файл ("+(c||"ошибка")+").");
+    }finally{xBusy=false;btn.disabled=false;}
+  }
+  document.getElementById("dlb").onclick=function(){if(!dl)return;XO.mode=null;XO.title="";view.list="export";view.editing=null;panel();};
+
+  // ---------- search, modes ----------
+  var q=document.getElementById("q"), hits=document.getElementById("hits");
+  q.addEventListener("input",function(){var s=q.value.trim().toLowerCase();if(s.length<2){hits.hidden=true;return;}
+    var r=[];P.forEach(function(p,id){if(!p.l&&((p.n||"")+" "+(p.v||"")).toLowerCase().indexOf(s)>=0)r.push(id);});r=r.slice(0,30);
+    hits.innerHTML=r.length?r.map(function(id){var p=P.get(id);return '<button type="button" data-hit="'+esc(id)+'">'+esc(p.n)+' <span class="sub">'+esc(life(p))+'</span></button>';}).join(""):'<div class="sub" style="padding:8px">Никого не нашлось — попробуйте другую форму имени.</div>';hits.hidden=false;});
+  hits.addEventListener("click",function(e){var b=e.target.closest("[data-hit]");if(b){hits.hidden=true;q.value="";setFocus(b.getAttribute("data-hit"));}});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search"))hits.hidden=true;});
+  function setMode(m){view.mode=m;document.getElementById("m-hour").classList.toggle("on",m==="hour");document.getElementById("m-desc").classList.toggle("on",m==="desc");saveView();render(true);}
+  document.getElementById("m-hour").onclick=function(){setMode("hour");};
+  document.getElementById("m-desc").onclick=function(){setMode("desc");};
+  document.getElementById("dA").onchange=function(e){view.dA=+e.target.value;saveView();render(true);};
+  document.getElementById("dD").onchange=function(e){view.dD=+e.target.value;saveView();render(true);};
+  document.querySelectorAll("[data-root]").forEach(function(b){b.onclick=function(){view.dD=15;document.getElementById("dD").value="15";view.mode="desc";setMode("desc");setFocus(b.getAttribute("data-root"));};});
+  document.getElementById("add").onclick=function(){if(!canWrite){view.sel=null;pan.innerHTML='<p class="msg">Добавлять людей могут только те, кому дан доступ на редактирование этой страницы.</p>';return;}view.editing={id:null,pre:{}};panel();};
+  document.getElementById("legend").innerHTML=Object.keys(ST).filter(function(k){return k!=="contradicted";}).map(function(k){return '<span><i style="background:'+ST[k][1]+'"></i>'+ST[k][0]+'</span>';}).join("")+'<span><i style="background:var(--live)"></i>живущие, имя скрыто (пунктир)</span><span><i style="background:var(--kurai)"></i>брак</span><span><b style="color:var(--kurai)">★</b> фронтовик ВОВ</span><span><b style="color:var(--legend)">◆</b> репрессирован</span>';
+  document.getElementById("dA").value=String(view.dA); document.getElementById("dD").value=String(view.dD);
+  document.getElementById("m-hour").classList.toggle("on",view.mode==="hour"); document.getElementById("m-desc").classList.toggle("on",view.mode==="desc");
+
+  // ---------- data ----------
+  var stateEl=document.getElementById("state"), sub=document.getElementById("sub");
+  function setState(t){stateEl.textContent=t;stateEl.hidden=!t;}
+  panel();
+  (async function(){
+    var claudeApi=window.claude;
+    if(!claudeApi||!claudeApi.use){setState("База недоступна в этом просмотре.");return;}
+    db=await claudeApi.use("db"); user=await claudeApi.use("user"); dl=await claudeApi.use("downloads");
+    if(dl){document.getElementById("exp").hidden=false;document.getElementById("dlb").hidden=false;}
+    if(!db){setState("Не удалось загрузить данные. Обновите страницу.");return;}
+    try{var cw=user&&user.can?await user.can("data.write"):null;canWrite=(cw!==false);}catch(e){canWrite=true;}
+    var timer=setTimeout(function(){setState("Данные пока не загрузились — проверьте соединение.");},10000);
+    var first=true;
+    db.collection("persons").onSnapshot(function(snap){
+      if(!snap.metadata.fromCache)clearTimeout(timer);
+      snap.docChanges().forEach(function(ch){ if(ch.type==="removed")P.delete(ch.doc.id); else P.set(ch.doc.id,Object.assign({},ch.doc.data())); });
+      reindex();
+      sub.textContent="1-е Иткулово и Кинзябулатово · "+P.size+" человек · "+(canWrite?"можно редактировать":"имена живущих скрыты");
+      if(snap.empty&&!snap.metadata.fromCache){setState("В базе пока никого нет. Нажмите «+ Новый человек», чтобы начать.");}
+      else setState(snap.metadata.fromCache?"Показана сохранённая копия, обновляю…":"");
+      if(!busy){render(first);if(!view.editing)panel();}
+      sendPoster();
+      if(!snap.metadata.fromCache)first=false;
+    },function(err){clearTimeout(timer);setState("Не удалось загрузить данные ("+err.code+").");});
+    db.doc("meta/info").onSnapshot(function(s){META=s.exists?s.data():null;if(!view.editing)panel();},function(){});
+  })();
+  document.getElementById("exp").onclick=async function(){
+    var out={persons:{}};P.forEach(function(p,id){out.persons[id]=p;});if(META)out.meta=META;
+    try{await dl.save({filename:"drevo-azamatovy.json",data:JSON.stringify(out,null,1)});}catch(e){}
+  };
+})();
+</script>
+
+
+<script src="site.js"></script></body></html>

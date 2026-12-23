@@ -1,0 +1,130 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта рода</title><meta name="description" content="Места, связанные с родом: сёла, войны, ссылка, хадж"><meta property="og:title" content="Карта рода"><meta property="og:description" content="Места, связанные с родом: сёла, войны, ссылка, хадж">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><style>
+/* минимальные стили Leaflet 1.9 */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;background:#dfe6e0;outline:0;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
+.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{user-select:none;-webkit-user-drag:none}
+.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;width:256px;height:256px;padding:0}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-zoom-animated{transform-origin:0 0}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:move}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-top .leaflet-control{margin-top:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{float:right;margin-right:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}
+.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background:#fff;border-bottom:1px solid #ccc;width:30px;height:30px;line-height:30px;display:block;text-align:center;text-decoration:none;color:#000;font:bold 18px 'Lucida Console',Monaco,monospace}
+.leaflet-control-attribution{background:rgba(255,255,255,.8);margin:0;padding:0 5px;font-size:11px;color:#333}.leaflet-control-attribution a{color:#0078a8}
+.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px;background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;min-height:1px}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:transparent}
+.leaflet-tooltip{position:absolute;padding:4px 6px;background:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4);font-size:12px}
+.leaflet-fade-anim .leaflet-popup{opacity:1;transition:opacity .2s linear}
+</style><style>
+/* Макет: карта на весь экран, слева панель с фильтрами по эпохам и списком мест; щелчок по месту — люди и события. */
+:root{--bg:#f4f2ec;--paper:#fffdf8;--ink:#1f211d;--muted:#625f57;--line:#d6cfbf;--acc:#1f5b45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151714;--paper:#1d201c;--ink:#e7e8e2;--muted:#a6a99f;--line:#33372f;--acc:#86c9a7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151714;--paper:#1d201c;--ink:#e7e8e2;--muted:#a6a99f;--line:#33372f;--acc:#86c9a7;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;}.mapwrap{display:grid;grid-template-columns:minmax(260px,340px) 1fr;height:calc(100vh - 46px)}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr;grid-template-rows:auto 62vh;height:auto}#side{max-height:38vh}}
+#side{overflow:auto;padding:16px 16px 24px;border-right:1px solid var(--line);background:var(--paper)}
+#side h1{font-size:1.6rem;margin:0 0 4px;color:var(--acc)}
+#side p{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.f{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.f label{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.f i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btns{display:flex;gap:6px;margin-bottom:10px}
+.btns button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.pl{padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.pl b{font-size:.95rem}.pl .y{font-size:.78rem;color:var(--muted)}
+.pl:hover b{color:var(--acc)}
+#map{height:100%;width:100%}
+.leaflet-popup-content{font-family:Georgia,serif;font-size:13.5px;line-height:1.4;max-width:300px}
+.leaflet-popup-content h3{margin:0 0 4px;font-size:15px;color:#1f5b45}
+.leaflet-popup-content ul{margin:4px 0 0;padding-left:16px}
+#nomap{padding:20px;display:none}
+</style><link rel="stylesheet" href="site.css"></head><body class="pg-karta">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html" aria-current=page>Карта</a></nav>
+
+
+
+
+<div class="mapwrap"><div id="side">
+  <h1>Карта рода</h1>
+  <p>Где жили предки, куда уходили на войну и в походы, куда их высылали. Щелчок по месту — люди и события.</p>
+  <div class="btns"><button id="b1" type="button">Сёла рода</button><button id="b2" type="button">Весь мир рода</button></div>
+  <div class="f" id="flt"></div>
+  <div id="list"></div>
+</div>
+<div style="position:relative"><div id="map"></div><div id="nomap">Карта не загрузилась (нет доступа к картографическому сервису). Список мест остаётся на странице.</div></div></div>
+
+<script>
+function startMap(){
+var CAT={home:["Сёла рода","#1f5b45"],adm:["Волость, уезд, губерния","#6b675e"],war:["Войны и походы","#b07a10"],exile:["Ссылка и репрессии","#6a4c9c"],faith:["Вера и учёба","#2c6e8f"]};
+var PLACES=[
+ {n:"1-е Иткулово (Ямашево, Этҡол)",ll:[52.6311,57.9583],c:"home",y:"кон. XVII в. — наши дни",t:["Основано Иткулом; до XVIII в. — Ямашево","Родовое село Азаматовых, Хасановых, Сулеймановых, Мунасиповых","1755: мулла Худайберды и Джилан Иткул поднимают восстание","1815: сюда переведён мулла Аралбай из Кинзебулатова","1859: фельдшер Янузак Азаматов","1864–1917: центр 1-й Бурзянской волости","1931: раскулачивание, высылка семей Билала, Шамсутдина, Габбаса","178 уроженцев — на фронтах 1941–1945"]},
+ {n:"Буранбаево (Кинзебулатово, Аликашево)",ll:[52.6386,57.9978],c:"home",y:"XVIII в. — наши дни",t:["Аликашево — по Аликашу Суюндукову (1679–1755)","Кинзебулатово — по старшине-пугачёвцу Кинзебулату","Родина Буранбая-сэсэна; Аралбаевы, Хисматуллины, Утябаевы, Халиковы, Ишбулатовы","1858: выселок Ново-Кинзебулатово (позже слился с 1-м Иткуловом)","1929: групповое дело — шесть человек расстреляны","1930: переименовано в Буранбаево"]},
+ {n:"Гадельбаево (Ширмаево)",ll:[52.6131,57.9336],c:"home",y:"",t:["1812–1814: Максют Кутуев и Бикташ Мамбаев — 15-й Башкирский полк","1919–1920: Гадельбаевский сельсовет"]},
+ {n:"Хутор Шулька",ll:[52.6903,57.7142],c:"home",y:"",t:["Входит в 1-й Иткуловский сельсовет"]},
+ {n:"2-е Иткулово",ll:[52.8253,57.9761],c:"home",y:"",t:["Родина Хамита-сэсэна (1861–1923)","1812–1814: урядник Баязит Алибеков и др. — 15-й Башкирский полк","1918: сюда входил отряд Каширина"]},
+ {n:"Нигаматово",ll:[52.7894,58.0489],c:"adm",y:"",t:["Центр сельсовета, к которому ныне относится 2-е Иткулово"]},
+ {n:"Верхнетавлыкаево",ll:[52.7006,58.0839],c:"adm",y:"",t:["Центр Тавлыкаевского сельсовета (Буранбаево)"]},
+ {n:"Юлук",ll:[52.5192,57.7953],c:"adm",y:"",t:["Абдулла Адигамов — делегат III Всебашкирского курултая (1917) от 1-й Бурзянской волости"]},
+ {n:"Муллакаево",ll:[52.8986,58.1025],c:"faith",y:"1871–1914",t:["Медресе шейха Габдуллы Саиди","1899: хадж Саиди вместе с Янузаком Азаматовым"]},
+ {n:"Баймак",ll:[52.5833,58.3167],c:"adm",y:"",t:["7 марта 1918: Баймакский расстрел (Магазов, Идельбаев)","Районный центр; РВК — отсюда призывали в 1941–1945"]},
+ {n:"Сибай",ll:[52.7,58.65],c:"adm",y:"",t:["Город, где живут многие потомки"]},
+ {n:"Орск",ll:[51.2293,58.4752],c:"adm",y:"1865–1917",t:["Уездный город для Бурзянских волостей"]},
+ {n:"Верхнеуральск",ll:[53.8833,59.2167],c:"adm",y:"XIX в.",t:["Уезд для Иткулова в ревизиях 1816–1859","1820: Буранбай бежал из-под стражи по пути в Сибирь"]},
+ {n:"Оренбург",ll:[51.7682,55.0969],c:"exile",y:"1755; XIX в.",t:["1755: Аликаш Суюндуков умер в тюрьме от пыток","1822: Буранбай-сэсэн в заключении","XIX в.: Янузак Азаматов — практика в военном госпитале"]},
+ {n:"Уфа",ll:[54.7388,55.9721],c:"adm",y:"",t:["Национальный архив РБ (ревизии, дела 1917–1931)"]},
+ {n:"Черемхово",ll:[53.15,103.0667],c:"exile",y:"1931–1935",t:["Спецпоселение (угольные шахты)","Билал Азаматов — умер здесь","Семья Габбаса Хасанова; Асыловы, Губайдуллины, Хамитовы, Утябаевы из Кинзебулатова"]},
+ {n:"Иркутск",ll:[52.2869,104.305],c:"exile",y:"",t:["ГАИО и ИЦ МВД — документы спецпоселения"]},
+ {n:"Польша (поход 1771–1773)",ll:[50.8,22.0],c:"war",y:"1771–1773",t:["Польский поход башкирского войска (Барская конфедерация)","Азамат Худайбердин и Баязит Ишбулатов в одной команде","Точка условная — по театру действий"]},
+ {n:"Вильна",ll:[54.6872,25.2797],c:"war",y:"1807",t:["Поход до Вильны: Баязит Алибеков, Абдулмен Айрюсев из Иткулова"]},
+ {n:"Париж",ll:[48.8566,2.3522],c:"war",y:"19 марта 1814",t:["15-й Башкирский полк дошёл до Парижа","Сайфулла Мунасипов, Айсувак Канбулатов, Ишмурза Ильчибаев (1-е Иткулово), Курмаш Юльякшин (Кинзебулатово) — серебряные медали","По шежере — Мухаметсалих Азаматов (гипотеза)"]},
+ {n:"Бессарабия (кордоны)",ll:[47.0,28.85],c:"war",y:"1828–1833",t:["2-й Башкирский полк: Алтынча Алибеков, Ишмурза Сурин из Иткулова"]},
+ {n:"Августов",ll:[53.8436,22.9797],c:"war",y:"1914",t:["29-й Сибирский стрелковый полк: иткуловцы ранены осенью 1914 г."]},
+ {n:"Прасныш",ll:[53.0186,20.88],c:"war",y:"1915",t:["8-й Сибирский стрелковый полк: Мышпай Махмернов ранен"]},
+ {n:"Двинск",ll:[55.8714,26.5161],c:"war",y:"1915",t:["Нургалей Азаматов и Абдулгафар Абзялилов — ранены"]},
+ {n:"Икскюль",ll:[56.8333,24.5],c:"war",y:"1916",t:["Икскюльское предмостное укрепление: потери 11-го Сибирского полка (бурзяне)"]},
+ {n:"Река Стоход",ll:[51.6,25.1],c:"war",y:"1916–1917",t:["Нигматулла Ярмухаметов ранен (1917)"]},
+ {n:"Калинин (Тверь)",ll:[56.8587,35.9176],c:"war",y:"1944",t:["Аллаберда Валиуллович Азаматов — умер в госпитале, похоронен в Бобачевской роще"]},
+ {n:"Мекка",ll:[21.4225,39.8262],c:"faith",y:"1899",t:["Хадж Янузака Азаматова с шейхом Габдуллой Саиди"]}
+];
+var ROUTES=[
+ {from:"1-е Иткулово (Ямашево, Этҡол)",to:"Черемхово",c:"exile",t:"Высылка 1931 г."},
+ {from:"1-е Иткулово (Ямашево, Этҡол)",to:"Париж",c:"war",t:"15-й Башкирский полк 1812–1814"},
+ {from:"1-е Иткулово (Ямашево, Этҡол)",to:"Польша (поход 1771–1773)",c:"war",t:"Польский поход 1771–1773"},
+ {from:"1-е Иткулово (Ямашево, Этҡол)",to:"Мекка",c:"faith",t:"Хадж 1899 г."}
+];
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var on={home:1,adm:1,war:1,exile:1,faith:1};
+var flt=document.getElementById("flt");
+flt.innerHTML=Object.keys(CAT).map(function(k){return '<label><input type="checkbox" data-c="'+k+'" checked><i style="background:'+CAT[k][1]+'"></i>'+CAT[k][0]+'</label>';}).join("");
+var list=document.getElementById("list");
+var map=null, mk={}, lines=[];
+function popup(p){return '<h3>'+esc(p.n)+'</h3>'+(p.y?'<div style="color:#6b675e;font-size:12px">'+esc(p.y)+'</div>':'')+'<ul>'+p.t.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';}
+function drawList(){list.innerHTML=PLACES.filter(function(p){return on[p.c];}).map(function(p,i){return '<div class="pl" data-n="'+esc(p.n)+'"><b style="border-left:4px solid '+CAT[p.c][1]+';padding-left:6px">'+esc(p.n)+'</b> <span class="y">'+esc(p.y)+'</span><div class="y">'+esc(p.t[0])+'</div></div>';}).join("");}
+function refresh(){drawList();if(!map)return;PLACES.forEach(function(p){var m=mk[p.n];if(on[p.c])m.addTo(map);else map.removeLayer(m);});lines.forEach(function(l){if(on[l.c])l.line.addTo(map);else map.removeLayer(l.line);});}
+flt.addEventListener("change",function(e){var c=e.target.getAttribute("data-c");on[c]=e.target.checked;refresh();});
+list.addEventListener("click",function(e){var d=e.target.closest("[data-n]");if(!d)return;var p=PLACES.filter(function(x){return x.n===d.getAttribute("data-n");})[0];if(map&&p){map.setView(p.ll,Math.max(map.getZoom(),p.c==="home"||p.c==="adm"?10:6));mk[p.n].openPopup();}});
+if(window.L){
+  map=L.map("map",{worldCopyJump:true}).setView([52.68,57.98],10);
+  var tl=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
+  var ok=0,bad=0;tl.on("tileload",function(){ok++;});tl.on("tileerror",function(){bad++;if(bad>6&&ok===0){map.removeLayer(tl);grid();}});
+  function grid(){var g=L.layerGroup();for(var la=-60;la<=80;la+=(map.getZoom()>7?0.5:10)){g.addLayer(L.polyline([[la,-180],[la,180]],{color:"#9aa59c",weight:.6,interactive:false}));}
+    for(var lo=-180;lo<=180;lo+=(map.getZoom()>7?0.5:10)){g.addLayer(L.polyline([[-60,lo],[80,lo]],{color:"#9aa59c",weight:.6,interactive:false}));}
+    g.addTo(map);var n=document.createElement("div");n.textContent="Подложка карты недоступна в этом просмотре: показаны точки на сетке координат";n.style.cssText="position:absolute;z-index:1000;left:50px;bottom:10px;background:#fffdf8;padding:4px 8px;border-radius:6px;font-size:12px";document.querySelector("#map").appendChild(n);
+    PLACES.forEach(function(p){mk[p.n].bindTooltip(p.n,{permanent:p.c==="home",direction:"right"});});}
+  PLACES.forEach(function(p){mk[p.n]=L.circleMarker(p.ll,{radius:p.c==="home"?10:7,color:"#fff",weight:2,fillColor:CAT[p.c][1],fillOpacity:.95}).bindPopup(popup(p)).bindTooltip(p.n);});
+  ROUTES.forEach(function(r){var a=PLACES.filter(function(p){return p.n===r.from;})[0],b=PLACES.filter(function(p){return p.n===r.to;})[0];
+    lines.push({c:r.c,line:L.polyline([a.ll,b.ll],{color:CAT[r.c][1],weight:2.5,dashArray:"8 8",opacity:.8}).bindTooltip(r.t)});});
+  document.getElementById("b1").onclick=function(){map.setView([52.68,57.98],10);};
+  document.getElementById("b2").onclick=function(){map.fitBounds(L.latLngBounds(PLACES.map(function(p){return p.ll;})),{padding:[30,30]});};
+}else{document.getElementById("map").style.display="none";document.getElementById("nomap").style.display="block";}
+refresh();
+}
+(function(){var done=false,go=function(){if(!done){done=true;startMap();}};var s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=go;s.onerror=go;document.head.appendChild(s);setTimeout(go,9000);})();
+</script>
+
+<script src="site.js"></script></body></html>

@@ -1,0 +1,6 @@
+html{overflow-x:clip}body{padding-top:0!important}
+.sitenav{position:relative;z-index:40;background:#123b2c;width:100vw;margin:0 calc(50% - 50vw) 24px;padding:0 max(12px,calc(50vw - 610px));box-sizing:border-box;display:flex;overflow-x:auto;scrollbar-width:thin;font:15px/1.2 "Golos Text",system-ui,sans-serif}
+.sitenav a{color:#e3eee8;text-decoration:none;padding:15px 11px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+.sitenav a:hover{color:#fff;border-color:#5d8573}.sitenav a[aria-current]{color:#fff;border-color:#f0c65a}.sitenav a:focus-visible{outline:2px solid #f0c65a;outline-offset:-3px}
+.wrap{grid-template-columns:minmax(0,1fr)}.wrap>*,.sec,.sec>*,.panel,.card>*,.grid2>*{min-width:0}@media(max-width:600px){select{max-width:100%}.cols,.xl{gap:1px}.cols .c em,.xl span{font-size:9px}.pg-letopis .wrap,.pg-shezhere .wrap{overflow-wrap:anywhere}}.pg-shezhere .find,.pg-shezhere .revrow{overflow-wrap:anywhere}
+.pg-karta .sitenav,.pg-index .sitenav{margin-bottom:0}

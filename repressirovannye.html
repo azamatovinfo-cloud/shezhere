@@ -1,0 +1,181 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Репрессированные: Иткулово, Кинзебулатово и соседние сёла</title><meta name="description" content="159 репрессированных из Иткулова, Кинзебулатова и соседних сёл"><meta property="og:title" content="Репрессированные: Иткулово, Кинзебулатово и соседние сёла"><meta property="og:description" content="159 репрессированных из Иткулова, Кинзебулатова и соседних сёл">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>
+/* Макет: книга памяти — итог в цифрах, портрет диаграммами, выводы, поимённый список с раскрывающимися карточками. */
+:root{
+  --bg:#f3f2ef; --paper:#fbfaf8; --ink:#22201e; --muted:#665f59; --line:#dcd7d0;
+  --bar:#4a5a6b; --bar-soft:#e3e7ec; --loss:#8c3b32; --loss-soft:#f2e2df; --exile:#8a6a1c; --exile-soft:#f3ead3; --gold:#a87a12;
+  --f-display:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171615; --paper:#1f1d1b; --ink:#e8e4df; --muted:#a8a097; --line:#36322e;
+  --bar:#9db3c9; --bar-soft:#26303a; --loss:#e58f84; --loss-soft:#3a2522; --exile:#e0bc66; --exile-soft:#3a311c; --gold:#e0b44a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171615; --paper:#1f1d1b; --ink:#e8e4df; --muted:#a8a097; --line:#36322e;
+  --bar:#9db3c9; --bar-soft:#26303a; --loss:#e58f84; --loss-soft:#3a2522; --exile:#e0bc66; --exile-soft:#3a311c; --gold:#e0b44a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
+h1,h2{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,2.9rem)}
+h2{font-size:1.45rem;margin-bottom:10px}
+p{margin:0;max-width:72ch}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.82em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.tile b{font-family:var(--f-display);font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted)}
+.tile.loss b{color:var(--loss)} .tile.ex b{color:var(--exile)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;min-width:0;align-content:start}
+.card h3{margin:0;font-size:1rem;font-weight:600}
+.card .sub{font-size:.8rem;color:var(--muted)}
+.hb{display:grid;gap:5px}
+.hb .r{display:grid;grid-template-columns:minmax(90px,170px) 1fr 3.2em;gap:8px;align-items:center;font-size:.85rem}
+.hb .t{height:14px;background:var(--bar-soft);border-radius:0 4px 4px 0;position:relative}
+.hb .f{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0}
+.hb .f.loss{background:var(--loss)} .hb .f.ex{background:var(--exile)}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-family:var(--f-mono);font-size:.8rem}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:16px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0;height:100%}
+.cols .c i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.cols .c em{font-style:normal;font-size:.72rem;color:var(--muted);font-family:var(--f-mono)}
+.xl{display:flex;gap:3px}
+.xl span{flex:1;text-align:center;font-size:.68rem;color:var(--muted);font-family:var(--f-mono);min-width:0;overflow:hidden}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input{flex:1 1 220px;min-width:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--paper)}
+td.n{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.8rem}
+tr.row{cursor:pointer} tr.row:hover td{background:var(--bar-soft)}
+tr.det td{background:var(--bg);font-size:.84rem}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.k-ex{color:var(--exile);background:var(--exile-soft)} .k-shot{color:var(--loss);background:var(--loss-soft)} .k-jail{color:var(--bar)} .k-oth{color:var(--muted)}
+.var{font-size:.75rem;color:var(--muted)}
+.fam{font-size:.72rem;color:var(--gold);font-weight:600}
+.notes{display:grid;gap:8px;font-size:.92rem}
+.notes li{max-width:80ch;margin-bottom:4px}
+ul{margin:0;padding-left:1.2em}
+a{color:var(--bar)}
+</style><link rel="stylesheet" href="site.css"></head><body class="pg-repressirovannye">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html" aria-current=page>Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
+
+
+
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <span class="mono muted">Баймакский район · 1-е и 2-е Иткулово, Гадельбаево, Шулька, Буранбаево (Кинзебулатово)</span>
+    <h1>Репрессированные из Иткулова, Кинзебулатова и соседних сёл</h1>
+    <p class="muted" id="lead">Жители и уроженцы сёл, пострадавшие от политических репрессий 1920–1940-х годов, по формулярам базы «Открытый список» (Книга памяти Республики Башкортостан, данные МВД РБ о высланных). Выборка 29.11.2026.</p>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section>
+    <h2>Портрет</h2>
+    <div class="grid2">
+      <div class="card"><h3>Вид репрессии</h3><div class="sub">Выселение — раскулачивание с отправкой на спецпоселение</div><div class="hb" id="c-kind"></div></div>
+      <div class="card"><h3>Год ареста или выселения</h3><div class="sub">Число людей; видны волны коллективизации и «Большого террора»</div><div id="c-year"></div></div>
+      <div class="card"><h3>Год рождения</h3><div class="sub">По десятилетиям</div><div id="c-birth"></div></div>
+      <div class="card"><h3>Приговор</h3><div class="sub">Сгруппировано по сути</div><div class="hb" id="c-sent"></div></div>
+      <div class="card"><h3>Занятие перед арестом</h3><div class="sub">Как записано в деле</div><div class="hb" id="c-job"></div></div>
+      <div class="card"><h3>Образование</h3><div class="sub">Где указано</div><div class="hb" id="c-ed"></div></div>
+      <div class="card"><h3>Село</h3><div class="sub">«Без номера» — в документе не указано, 1-е или 2-е Иткулово; Буранбаево «уточнить» — это может быть и бывшее Кинзебулатово, и Асылово</div><div class="hb" id="c-vil"></div></div>
+      <div class="card"><h3>Роды и семьи</h3><div class="sub">Фамилии, у которых в списке не меньше двух человек</div><div class="hb" id="c-sur"></div></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>Что видно из цифр</h2>
+    <ul id="findings"></ul>
+  </section>
+
+  <section>
+    <h2>Поимённый список</h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Фамилия, имя, статья, место…" aria-label="Поиск по списку">
+      <select id="fk" aria-label="Вид репрессии"><option value="">Все виды</option></select>
+      <select id="fv" aria-label="Село"><option value="">Все сёла</option></select>
+      <span class="muted mono" id="cnt"></span>
+    </div>
+    <p class="var" style="margin-top:6px">Щелчок по строке раскрывает все сведения формуляра. <span class="fam">● в древе</span> — человек уже есть в родословном древе Азаматовых.</p>
+    <div class="tbl" style="margin-top:10px"><table><thead><tr><th>ФИО</th><th>Год рожд.</th><th>Село</th><th>Арест / выселение</th><th>Вид</th><th>Статья, приговор</th><th>Реабилитация</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section class="notes">
+    <h2>Как составлен список и чего в нём нет</h2>
+    <ul id="method"></ul>
+  </section>
+</div>
+
+<script>
+(async function(){
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var D, META;
+  try{var j=await (await fetch("data/repressirovannye.json")).json();D=j.rows;META=j.meta;}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
+  function cnt(arr,f){var m={};arr.forEach(function(o){var k=f(o);if(k===null||k===undefined||k==="")return;m[k]=(m[k]||0)+1;});return m;}
+  function plural(n,a,b,c){n=Math.abs(n);var d=n%10,h=n%100;return (d===1&&h!==11)?a:(d>=2&&d<=4&&(h<12||h>14))?b:c;}
+  var kind=cnt(D,function(o){return o.kind;});
+  var shot=kind["расстрел"]||0, ex=kind["выселение (спецпоселение)"]||0;
+  var reh=D.filter(function(o){return o.rehab;}).length;
+  var tiles=[[D.length,plural(D.length,"человек","человека","человек")+" в формулярах"],[ex,"выселены на спецпоселение",2],[kind["арест и суд"]||0,"арестованы и осуждены"],[shot,"расстреляны",1],[reh,"реабилитированы (по формулярам)"],[META.fam,"из рода Азаматовых и их родни в древе",2]];
+  document.getElementById("tiles").innerHTML=tiles.map(function(t){return '<div class="tile'+(t[2]===1?" loss":t[2]===2?" ex":"")+'"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>';}).join("");
+  function hbar(id,obj,order,cls){
+    var keys=order||Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];});
+    var mx=Math.max.apply(null,keys.map(function(k){return obj[k]||0;}).concat([1]));
+    document.getElementById(id).innerHTML=keys.filter(function(k){return obj[k];}).map(function(k){var v=obj[k];return '<div class="r" title="'+esc(k)+': '+v+'"><span>'+esc(k)+'</span><span class="t"><span class="f'+(cls&&cls[k]?" "+cls[k]:"")+'" style="width:'+(v/mx*100)+'%"></span></span><span class="v">'+v+'</span></div>';}).join("");
+  }
+  function cols(id,obj,keys){
+    var mx=Math.max.apply(null,keys.map(function(k){return obj[k]||0;}).concat([1]));
+    document.getElementById(id).innerHTML='<div class="cols">'+keys.map(function(k){var v=obj[k]||0;return '<div class="c" title="'+esc(k)+': '+v+'"><em>'+(v||"")+'</em><i style="height:'+(v/mx*100)+'%"></i></div>';}).join("")+'</div><div class="xl">'+keys.map(function(k){return '<span>'+esc(String(k).slice(-2))+'</span>';}).join("")+'</div>';
+  }
+  hbar("c-kind",kind,["выселение (спецпоселение)","арест и суд","расстрел","прочее"],{"выселение (спецпоселение)":"ex","расстрел":"loss"});
+  var yc=cnt(D,function(o){return o.ay;}), ys=Object.keys(yc).map(Number).sort(), yk=[];
+  if(ys.length)for(var y=ys[0];y<=ys[ys.length-1];y++)yk.push(String(y));
+  cols("c-year",yc,yk);
+  var bd=cnt(D,function(o){return o.by?Math.floor(o.by/10)*10+"-е":null;});cols("c-birth",bd,Object.keys(bd).sort());
+  hbar("c-sent",cnt(D,function(o){return o.sgroup;}),null,{"расстрел":"loss","спецпоселение / ссылка":"ex"});
+  hbar("c-job",cnt(D,function(o){return o.jgroup;}));
+  hbar("c-ed",cnt(D,function(o){return o.ed||null;}));
+  hbar("c-vil",cnt(D,function(o){return o.village;}));
+  var sc=cnt(D,function(o){return o.surname;}),s2={};Object.keys(sc).forEach(function(k){if(sc[k]>=2)s2[k]=sc[k];});hbar("c-sur",s2);
+  document.getElementById("findings").innerHTML=META.findings.map(function(t){return '<li>'+esc(t)+'</li>';}).join("");
+  document.getElementById("method").innerHTML=META.method.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'<li>Источник: <a href="https://ru.openlist.wiki/" target="_blank" rel="noopener">ru.openlist.wiki</a>; ссылка на каждый формуляр — в раскрытой строке.</li>';
+
+  var fk=document.getElementById("fk"), fv=document.getElementById("fv");
+  Object.keys(kind).forEach(function(k){fk.insertAdjacentHTML("beforeend",'<option>'+esc(k)+'</option>');});
+  Object.keys(cnt(D,function(o){return o.village;})).sort().forEach(function(k){fv.insertAdjacentHTML("beforeend",'<option>'+esc(k)+'</option>');});
+  var tb=document.getElementById("tb"), q=document.getElementById("q"), open={};
+  function kc(k){return k.indexOf("выселение")===0?"k-ex":k==="расстрел"?"k-shot":k==="арест и суд"?"k-jail":"k-oth";}
+  var LBL=[["var","Варианты ФИО"],["b","Дата рождения"],["bp","Место рождения"],["lp","Место проживания"],["nat","Национальность"],["soc","Происхождение"],["ed","Образование"],["job","Занятие"],["party","Партийность"],["arr","Арест"],["art","Статья"],["ch","Обвинение"],["org","Осудил"],["conv","Осуждение"],["sent","Приговор"],["det","Место отбывания"],["exe","Расстрел"],["rel","Освобождение"],["d","Смерть"],["dp","Место смерти"],["rehab","Реабилитация"],["rorg","Реабилитировал"],["src","Источник"],["bio","Биография"],["tree","В древе"]];
+  function draw(){
+    var s=q.value.trim().toLowerCase(), k=fk.value, v=fv.value;
+    var rows=D.filter(function(o){if(k&&o.kind!==k)return false;if(v&&o.village!==v)return false;if(s&&JSON.stringify(o).toLowerCase().indexOf(s)<0)return false;return true;});
+    document.getElementById("cnt").textContent=rows.length+" чел.";
+    tb.innerHTML=rows.map(function(o,i){
+      var id=o.url;
+      var h='<tr class="row" data-u="'+esc(id)+'" tabindex="0"><td><b>'+esc(o.fio)+'</b>'+(o.tree?' <span class="fam">●</span>':'')+(o.var?'<div class="var">также: '+esc(o.var)+'</div>':'')+'</td>'
+        +'<td class="n">'+esc(o.by||"")+'</td><td>'+esc(o.village)+'</td><td>'+esc(o.arr||o.conv||"")+'</td>'
+        +'<td><span class="pill '+kc(o.kind)+'">'+esc(o.kind)+'</span></td><td>'+esc([o.art?"ст. "+o.art:"",o.sent].filter(Boolean).join("; "))+(o.det?'<div class="var">'+esc(o.det)+'</div>':'')+'</td><td class="n">'+esc(o.rehab||"")+'</td></tr>';
+      if(open[id])h+='<tr class="det"><td colspan="7"><dl class="kv">'+LBL.filter(function(l){return o[l[0]];}).map(function(l){return '<dt>'+esc(l[1])+'</dt><dd>'+esc(o[l[0]])+'</dd>';}).join("")+'<dt>Формуляр</dt><dd><a href="'+esc(o.url)+'" target="_blank" rel="noopener">открыть на ru.openlist.wiki</a></dd></dl></td></tr>';
+      return h;}).join("");
+  }
+  function toggle(tr){var u=tr.getAttribute("data-u");open[u]=!open[u];draw();}
+  tb.addEventListener("click",function(e){var tr=e.target.closest("tr.row");if(tr&&!e.target.closest("a"))toggle(tr);});
+  tb.addEventListener("keydown",function(e){var tr=e.target.closest("tr.row");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(tr);}});
+  q.addEventListener("input",draw);fk.addEventListener("change",draw);fv.addEventListener("change",draw);draw();
+})();
+</script>
+
+
+<script src="site.js"></script></body></html>

@@ -1,0 +1,199 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фронтовики 1-го Иткулова</title><meta name="description" content="178 участников Великой Отечественной войны из 1-го Иткулова"><meta property="og:title" content="Фронтовики 1-го Иткулова"><meta property="og:description" content="178 участников Великой Отечественной войны из 1-го Иткулова">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>
+/* Макет: книга памяти села — сверху итог в цифрах, затем портрет диаграммами, затем поимённый список. */
+:root{
+  --bg:#f3f4f1; --paper:#fbfbf9; --ink:#1f2622; --muted:#5f6a63; --line:#d6dbd5;
+  --bar:#3d6b57; --bar-soft:#dfe9e3; --loss:#8c3b32; --loss-soft:#f2e2df; --gold:#a87a12;
+  --f-display:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b221f; --ink:#e3e9e5; --muted:#9fb0a6; --line:#2f3a35;
+  --bar:#7fbf9f; --bar-soft:#203329; --loss:#e58f84; --loss-soft:#3a2522; --gold:#e0b44a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b221f; --ink:#e3e9e5; --muted:#9fb0a6; --line:#2f3a35;
+  --bar:#7fbf9f; --bar-soft:#203329; --loss:#e58f84; --loss-soft:#3a2522; --gold:#e0b44a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
+h1,h2{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,2.9rem)}
+h2{font-size:1.45rem;margin-bottom:10px}
+p{margin:0;max-width:72ch}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.82em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.tile b{font-family:var(--f-display);font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted)}
+.tile.loss b{color:var(--loss)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;min-width:0}
+.card h3{margin:0;font-size:1rem;font-weight:600}
+.card .sub{font-size:.8rem;color:var(--muted)}
+.hb{display:grid;gap:5px}
+.hb .r{display:grid;grid-template-columns:minmax(90px,150px) 1fr 3.2em;gap:8px;align-items:center;font-size:.85rem}
+.hb .t{height:14px;background:var(--bar-soft);border-radius:0 4px 4px 0;position:relative}
+.hb .f{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0}
+.hb .f.loss{background:var(--loss)}
+.hb .f.none{background:var(--muted);opacity:.55}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-family:var(--f-mono);font-size:.8rem}
+.hb .r:hover .f{filter:brightness(1.12)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:16px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0;height:100%;position:relative}
+.cols .c i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.cols .c.loss i{background:var(--loss)}
+.cols .c em{font-style:normal;font-size:.72rem;color:var(--muted);font-family:var(--f-mono)}
+.xl{display:flex;gap:3px}
+.xl span{flex:1;text-align:center;font-size:.7rem;color:var(--muted);font-family:var(--f-mono);min-width:0;overflow:hidden}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input{flex:1 1 220px;min-width:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:.86rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--paper)}
+td.n{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.8rem}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.f-ret{color:var(--bar)} .f-miss,.f-kill{color:var(--loss)} .f-none{color:var(--muted)}
+.f-kill{background:var(--loss-soft)}
+.var{font-size:.75rem;color:var(--muted)}
+.notes{display:grid;gap:8px;font-size:.92rem}
+.notes li{max-width:80ch}
+ul{margin:0;padding-left:1.2em}
+a{color:var(--bar)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="site.css"></head><body class="pg-frontoviki">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html" aria-current=page>Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
+
+
+
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <span class="mono muted">Баймакский район · 1-е Иткулово (Нижнее Иткулово, Ямашево)</span>
+    <h1>Фронтовики 1-го Иткулова</h1>
+    <p class="muted">Уроженцы села — участники Великой Отечественной войны по документам базы «Память народа» (ЦАМО, военкоматы, юбилейные картотеки). Выгрузка 29.11.2026: поиск по месту рождения «Иткулово», 724 документа, из них по 1-му Иткулову — записи о 178 людях после объединения дублей. Это не полный список: в базу попадает не каждый призванный.</p>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section>
+    <h2>Портрет</h2>
+    <div class="grid2">
+      <div class="card"><h3>Судьба по документам</h3><div class="sub">Число людей; «нет сведений» — есть запись о призыве или службе, но нет записи о возвращении или гибели</div><div class="hb" id="c-fate"></div></div>
+      <div class="card"><h3>Год рождения</h3><div class="sub">Число людей по пятилетиям</div><div id="c-birth"></div></div>
+      <div class="card"><h3>Год призыва</h3><div class="sub">Только записи с датой призыва</div><div id="c-draft"></div></div>
+      <div class="card"><h3>Потери по годам</h3><div class="sub">Погибшие и пропавшие без вести по году выбытия</div><div id="c-loss"></div></div>
+      <div class="card"><h3>Воинское звание</h3><div class="sub">Высшее звание, встреченное в записях человека</div><div class="hb" id="c-rank"></div></div>
+      <div class="card"><h3>Роды и семьи</h3><div class="sub">Фамилии, у которых в списке не меньше трёх человек</div><div class="hb" id="c-sur"></div></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>Что видно из цифр</h2>
+    <ul id="findings"></ul>
+  </section>
+
+  <section>
+    <h2>Поимённый список</h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Фамилия, имя, часть…" aria-label="Поиск по списку">
+      <select id="ff" aria-label="Фильтр по судьбе"><option value="">Все судьбы</option><option>вернулся</option><option>пропал без вести</option><option>погиб / умер</option><option>нет сведений о судьбе</option></select>
+      <select id="fv" aria-label="Фильтр по деревне"><option value="">Все записи</option><option value="sure">Только точно 1-е Иткулово</option><option value="amb">Нужно уточнить деревню</option></select>
+      <span class="muted mono" id="cnt"></span>
+    </div>
+    <div class="tbl" style="margin-top:10px"><table><thead><tr><th>ФИО</th><th>Год рожд.</th><th>Звание</th><th>Призыв</th><th>Судьба</th><th>Обстоятельства</th><th>Награды и заметки</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section class="notes">
+    <h2>Кто есть в других источниках, но не найден в выгрузке</h2>
+    <ul>
+      <li><b>Хасанов Мофаззал</b> — муж Мархабы Билаловны; по семейной «похоронке» погиб в 1943 г., похоронен в Витебской обл. (статья Г. Мортазиной).</li>
+      <li><b>Сирбаев Мухамед Рамазанович</b> — погиб или пропал без вести не позднее 17.11.1944 (военкомат Баймакского р-на, ОБД id 1160448052).</li>
+      <li><b>Мунасипов Таип Тулумгужевич</b> — полковой комиссар Башкирской кавалерийской дивизии, уроженец 1-го Иткулова (Баймакская библиотека, портал).</li>
+      <li><b>Азаматов Калимулла Гарифуллович</b> (1903), <b>Азаматов Суфиян Шагимарданович</b> (1909, ум. 08.11.1943) — записи на «Памяти народа» найдены через портал, но в выдаче по месту рождения не появились: вероятно, место рождения в них не указано.</li>
+    </ul>
+  </section>
+
+  <section class="notes">
+    <h2>Как составлен список и чего в нём нет</h2>
+    <ul>
+      <li>Отобраны записи, где место рождения названо как «Иткулово-1», «1-е Иткулово», «П.-Иткулово», «Первое Иткулово», «Нижнее Иткулово» (Баймакский р-н) или указан «1-й Иткуловский сельсовет». Записи 2-го Иткулова и одноимённых деревень Макаровского, Ишимбайского и других районов исключены. Девять записей с «д. Иткулово» Баймакского р-на без номера оставлены с пометкой «уточнить».</li>
+      <li>Несколько документов одного человека объединены по фамилии, имени и году рождения (разброс до 5 лет из-за писарских ошибок); варианты написания показаны под именем.</li>
+      <li>«Вернулся» — есть запись о демобилизации, выписке домой, послевоенная дата смерти или награждение юбилейным орденом 1985 г.</li>
+      <li>Не охвачены: призванные, о ком в базе нет ни одного документа с местом рождения; женщины-тыловики и труженики тыла; репрессированные, служившие в трудармии. Для полноты нужна сверка с Книгой памяти РБ (Баймакский район) и списками сельсовета.</li>
+      <li>Источник: <a href="https://pamyat-naroda.ru/" target="_blank" rel="noopener">pamyat-naroda.ru</a>, номера записей — в таблице, её можно скачать на главной странице.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(async function(){
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var D;
+  try{D=await (await fetch("data/frontoviki.json")).json();}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
+  var sure=D.filter(function(o){return !o.uncertain_village;});
+  function cnt(arr,f){var m={};arr.forEach(function(o){var k=f(o);if(k===null||k===undefined||k==="")return;m[k]=(m[k]||0)+1;});return m;}
+  var fate=cnt(sure,function(o){return o.fate;});
+  var lost=(fate["пропал без вести"]||0)+(fate["погиб / умер"]||0);
+  var ret=Object.keys(fate).filter(function(k){return k.indexOf("вернулся")===0;}).reduce(function(a,k){return a+fate[k];},0);
+  var by=sure.map(function(o){return +o.birth;}).filter(Boolean).sort(function(a,b){return a-b;});
+  var ages=sure.map(function(o){return o.age_at_draft;}).filter(function(x){return x!==""&&x!=null;}).map(Number).sort(function(a,b){return a-b;});
+  var med=function(a){return a.length?a[Math.floor(a.length/2)]:"—";};
+  var offic=sure.filter(function(o){return o.rank_group==="офицеры";}).length;
+  var tiles=[[sure.length,"уроженцев села в документах"],[lost,"погибли и пропали без вести",1],[ret,"вернулись домой"],[Math.round(lost/sure.length*100)+"%","доля потерь среди найденных",1],[med(by),"медианный год рождения"],[offic,"офицеров"]];
+  document.getElementById("tiles").innerHTML=tiles.map(function(t){return '<div class="tile'+(t[2]?" loss":"")+'"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>';}).join("");
+
+  function hbar(id,obj,order,lossKeys){
+    var keys=order||Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];});
+    var mx=Math.max.apply(null,keys.map(function(k){return obj[k]||0;}).concat([1]));
+    document.getElementById(id).innerHTML=keys.filter(function(k){return obj[k];}).map(function(k){var v=obj[k];return '<div class="r" title="'+esc(k)+': '+v+'"><span>'+esc(k)+'</span><span class="t"><span class="f'+(lossKeys&&lossKeys.indexOf(k)>=0?" loss":"")+(k==="нет сведений о судьбе"?" none":"")+'" style="width:'+(v/mx*100)+'%"></span></span><span class="v">'+v+'</span></div>';}).join("");
+  }
+  function cols(id,obj,keys,isLoss){
+    var mx=Math.max.apply(null,keys.map(function(k){return obj[k]||0;}).concat([1]));
+    document.getElementById(id).innerHTML='<div class="cols">'+keys.map(function(k){var v=obj[k]||0;return '<div class="c'+(isLoss?" loss":"")+'" title="'+esc(k)+': '+v+'"><em>'+(v||"")+'</em><i style="height:'+(v/mx*100)+'%"></i></div>';}).join("")+'</div><div class="xl">'+keys.map(function(k){return '<span>'+esc(k)+'</span>';}).join("")+'</div>';
+  }
+  hbar("c-fate",fate,["вернулся","вернулся (был в плену)","плен (освобождён)","пропал без вести","погиб / умер","нет сведений о судьбе"],["пропал без вести","погиб / умер"]);
+  var b5=cnt(sure,function(o){return o.birth?(Math.floor(o.birth/5)*5)+"–"+String(Math.floor(o.birth/5)*5+4).slice(2):null;});
+  cols("c-birth",b5,Object.keys(b5).sort());
+  var dr=cnt(sure,function(o){return o.draft_year||null;});
+  cols("c-draft",dr,["1939","1940","1941","1942","1943","1944"]);
+  var ly={};sure.forEach(function(o){if(o.fate==="пропал без вести"||o.fate==="погиб / умер"){var m=String(o.loss).match(/194\d/);var k=m?m[0]:"?";ly[k]=(ly[k]||0)+1;}});
+  cols("c-loss",ly,["1941","1942","1943","1944","1945"].concat(ly["?"]?["?"]:[]),true);
+  hbar("c-rank",cnt(sure,function(o){return o.rank_group;}),["рядовые","сержанты и старшины","офицеры","не указано"]);
+  var sc=cnt(sure,function(o){var f=String(o.fio).split(" ")[0];return f.replace("Хисматулин","Хисматуллин").replace("Азматов","Азаматов").replace("Годельмурзин","Гадельмурзин");});
+  var s3={};Object.keys(sc).forEach(function(k){if(sc[k]>=3)s3[k]=sc[k];});hbar("c-sur",s3);
+
+  var y42=(ly["1942"]||0)+(ly["1943"]||0);
+  var miss=fate["пропал без вести"]||0;
+  var fs=[
+    "Из "+sure.length+" найденных уроженцев села "+lost+" не вернулись ("+Math.round(lost/sure.length*100)+"%). Ещё у "+(fate["нет сведений о судьбе"]||0)+" человек судьба по базе не установлена, так что реальные потери, скорее всего, выше.",
+    "Подавляющая часть потерь — пропавшие без вести ("+miss+" из "+lost+"). Это типично для пехоты 1942–1943 гг.: донесения о гибели часто не составлялись, семьи получали извещение «пропал без вести».",
+    y42+" из "+lost+" потерь пришлись на 1942–1943 годы, на основной призыв села: из записей с датой больше всего призваны в "+Object.keys(dr).sort(function(a,b){return dr[b]-dr[a];})[0]+" году.",
+    "Воевали несколько поколений сразу: самый старший родился в "+by[0]+" г., самые молодые — в "+by[by.length-1]+" г. Медианный возраст при призыве — "+med(ages)+" "+(function(n){n=+n;var d=n%10,h=n%100;return (d===1&&h!==11)?"год":(d>=2&&d<=4&&(h<12||h>14))?"года":"лет";})(med(ages))+": на фронт уходили отцы семейств, а не только молодёжь.",
+    "Звания в основном рядовые ("+(cnt(sure,function(o){return o.rank_group;})["рядовые"]||0)+"). Офицеров "+offic+": Сулейманов Агзам Юмагужевич дослужился до майора, Азаматов Хамза Садыкович — до капитана, Хисматуллин Зариф Нигматович — до лейтенанта.",
+    "Война прошла по родам: больше всего в списке Азаматовых, Сулеймановых, Хасановых и Хисматуллиных, то есть основных родов села. У Азаматовых в одной семье Шагимардана воевали трое сыновей (Даут, Закир и, по семейным данным, Суфиян)."
+  ];
+  document.getElementById("findings").innerHTML=fs.map(function(t){return '<li>'+esc(t)+'</li>';}).join("");
+
+  var tb=document.getElementById("tb"), q=document.getElementById("q"), ff=document.getElementById("ff"), fv=document.getElementById("fv");
+  function fcls(f){return f.indexOf("вернулся")===0||f.indexOf("плен")===0?"f-ret":f==="пропал без вести"?"f-miss":f==="погиб / умер"?"f-kill":"f-none";}
+  function draw(){
+    var s=q.value.trim().toLowerCase(), f=ff.value, v=fv.value;
+    var rows=D.filter(function(o){if(f&&o.fate!==f)return false;if(v==="sure"&&o.uncertain_village)return false;if(v==="amb"&&!o.uncertain_village)return false;if(s&&(o.fio+" "+o.variants+" "+o.loss+" "+o.rank).toLowerCase().indexOf(s)<0)return false;return true;});
+    document.getElementById("cnt").textContent=rows.length+" чел.";
+    tb.innerHTML=rows.map(function(o){
+      return '<tr><td><b>'+esc(o.fio)+'</b>'+(o.variants?'<div class="var">также: '+esc(o.variants)+'</div>':'')+(o.uncertain_village?'<div class="var">деревня не уточнена</div>':'')+'</td>'
+        +'<td class="n">'+esc(o.birth)+'</td><td>'+esc(o.rank)+'</td><td class="n">'+esc(o.draft_year)+(o.age_at_draft!==""?'<div class="var">в '+esc(o.age_at_draft)+' лет</div>':'')+'</td>'
+        +'<td><span class="pill '+fcls(o.fate)+'">'+esc(o.fate)+'</span></td><td>'+esc(o.loss)+'</td><td>'+esc(o.awards)+(o.notes?'<div class="var">'+esc(o.notes)+'</div>':'')+'</td></tr>';}).join("");
+  }
+  q.addEventListener("input",draw);ff.addEventListener("change",draw);fv.addEventListener("change",draw);draw();
+})();
+</script>
+
+
+<script src="site.js"></script></body></html>

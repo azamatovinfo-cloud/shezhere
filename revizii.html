@@ -1,0 +1,245 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ревизские сказки Иткулова и Кинзебулатова</title><meta name="description" content="2723 записи переписей 1816, 1834 и 1859 годов с поиском по имени"><meta property="og:title" content="Ревизские сказки Иткулова и Кинзебулатова"><meta property="og:description" content="2723 записи переписей 1816, 1834 и 1859 годов с поиском по имени">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+/* Layout: архивная опись — слева поиск и список записей, справа «карточка» человека: цепочка по ревизиям и его двор. */
+:root{
+  --paper:#EEF1EE; --sheet:#F9FAF8; --ink:#1E2421; --ink2:#55605B; --rule:#C9D1CC;
+  --stamp:#2D4C8C; --stamp-soft:#DCE4F2; --tree:#8A5A12; --tree-soft:#F4E6C8; --gone:#8C9691;
+  --display:"Oranienbaum","Times New Roman",serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#151917; --sheet:#1C211F; --ink:#E3E8E5; --ink2:#9BA6A0; --rule:#323A36;
+  --stamp:#8FA9E0; --stamp-soft:#22304B; --tree:#E0B460; --tree-soft:#3A2F1A; --gone:#6E7873; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151917; --sheet:#1C211F; --ink:#E3E8E5; --ink2:#9BA6A0; --rule:#323A36;
+  --stamp:#8FA9E0; --stamp-soft:#22304B; --tree:#E0B460; --tree-soft:#3A2F1A; --gone:#6E7873; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+header{display:grid;gap:6px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+.lead{color:var(--ink2);max-width:70ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.facts b{color:var(--ink);font-weight:500}
+.controls{display:grid;gap:10px;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.q{display:flex;gap:8px}
+#q{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+#q:focus,button:focus-visible,.rec:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:4px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--stamp);border-color:var(--stamp);color:var(--sheet)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}}
+.list{display:grid;gap:0;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.count{font-size:13px;color:var(--ink2);padding:10px 14px;border-bottom:1px solid var(--rule)}
+.rec{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 14px;border-bottom:1px solid var(--rule);cursor:pointer;background:transparent;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit;width:100%}
+.rec:hover{background:var(--stamp-soft)}
+.rec.sel{background:var(--stamp-soft);box-shadow:inset 3px 0 0 var(--stamp)}
+.yr{font-family:var(--mono);font-size:13px;color:var(--stamp)}
+.nm{min-width:0}
+.nm b{font-weight:600}
+.nm small{display:block;color:var(--ink2);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec.gone .nm b{color:var(--gone)}
+.age{font-family:var(--mono);font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-family:var(--mono);padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:1px}
+.tag.tree{background:var(--tree-soft);color:var(--tree)}
+.tag.chain{background:var(--stamp-soft);color:var(--stamp)}
+.more{padding:12px 14px;color:var(--ink2);font-size:13px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:860px){.card{position:static;max-height:none}}
+.card h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;margin:0}
+.doc{font-style:italic;color:var(--ink2);margin:2px 0 0}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;margin:0}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0;min-width:0}
+h3{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:600;margin:0 0 6px}
+.timeline{display:grid;gap:0;border-left:2px solid var(--stamp);margin-left:6px}
+.tl{position:relative;padding:4px 0 10px 16px}
+.tl::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--stamp)}
+.tl.cur::before{background:var(--stamp)}
+.tl .h{font-family:var(--mono);font-size:13px;color:var(--stamp)}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--stamp);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.house{display:grid;gap:0;border-top:1px solid var(--rule)}
+.hm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.hm.cur{font-weight:600}
+.hm.gone{color:var(--gone)}
+.hm .r{color:var(--ink2);font-size:12.5px}
+.note{font-size:13.5px;background:var(--paper);border-left:3px solid var(--rule);padding:8px 10px;margin:0}
+.empty{color:var(--ink2);display:grid;gap:8px}
+.conf{font-family:var(--mono)}
+.legend{font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px}
+@media (prefers-reduced-motion:no-preference){.rec{transition:background .12s}}
+</style><link rel="stylesheet" href="site.css"></head><body class="pg-revizii">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html" aria-current=page>Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
+
+
+
+
+<div class="wrap">
+  <header>
+    <h1>Ревизские сказки 1-го Иткулова и Кинзебулатова</h1>
+    <p class="lead">Полная расшифровка VII (1816), VIII (1834) и X (1859) ревизий по двум деревням Бурзянской волости: ЦГИА РБ, ф. 138, оп. 2. Ищите по имени, отчеству, прозванию или коду из «Древа Азаматовых»; карточка показывает, как один человек записан в разных ревизиях, и его двор.</p>
+    <div class="facts" id="facts">Загрузка данных…</div>
+  </header>
+
+  <section class="controls" aria-label="Поиск">
+    <div class="q"><input id="q" type="search" placeholder="Например: Мухаметсалих, Аралбаев, Хисметулла, P030" autocomplete="off" aria-label="Имя, отчество, прозвание или код"></div>
+    <div class="chips" id="fRev"><span class="lbl">Ревизия</span></div>
+    <div class="chips" id="fVil"><span class="lbl">Деревня</span></div>
+    <div class="chips" id="fMore"><span class="lbl">Ещё</span></div>
+    <div class="legend"><span><span class="tag tree">P030</span> есть в древе</span><span><span class="tag chain">×3</span> найден в нескольких ревизиях</span><span>серым — выбыл до ревизии (умер, переселён)</span><span class="conf">✓ ? ??</span> — уверенность чтения</div>
+  </section>
+
+  <div class="main">
+    <section class="list" id="list" aria-label="Записи"><div class="count">Загрузка…</div></section>
+    <aside class="card" id="card" aria-live="polite"><div class="empty"><h3>Карточка</h3><p>Выберите запись слева.</p></div></aside>
+  </div>
+</div>
+
+<script>
+addEventListener('pointerdown',function(){window.__tap=1;},true);
+(function(){
+  const $ = s => document.querySelector(s);
+  let R = [], byId = new Map(), byP = new Map(), byFam = new Map();
+  const st = { q:"", rev:new Set(), vil:new Set(), sex:"", tree:false, chain:false, sel:null };
+  const VIL = { "Иткулово":["1-е Иткулово","Иткулово"], "Кинзебулатово":["Кинзебулатово","Старо-Кинзебулатово","Ново-Кинзебулатово"] };
+  const REVN = { "1816":"VII ревизия", "1834":"VIII ревизия", "1859":"X ревизия" };
+
+  function norm(s){
+    return (s||"").toLowerCase().replace(/ё/g,"е").replace(/[?«»"]/g,"")
+      .replace(/\bгабд/g,"абд").replace(/мухамм/g,"мухам").replace(/мухамед|мухамад/g,"мухамет").replace(/[ьъ]/g,"");
+  }
+  const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const famKey = r => r.id.replace(/-\d+$/,"");
+  const gone = r => !!r.out;
+  const fullName = r => [r.n, r.o, r.z && r.z!==r.o ? r.z : ""].filter(Boolean).join(" ");
+  const ageStr = r => r.an ? (r.an==="нов" ? "нов." : r.an + " л.") : (r.ap ? r.ap + " л. (прош.)" : "");
+
+  function chip(box, label, on, title){
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button";
+    b.textContent = label; b.setAttribute("aria-pressed","false"); if(title) b.title = title;
+    b.addEventListener("click", () => { on(b); render(); }); box.appendChild(b); return b;
+  }
+  function toggleSet(set, v){ return b => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute("aria-pressed", set.has(v)); }; }
+
+  function buildFilters(){
+    ["1816","1834","1859"].forEach(v => chip($("#fRev"), v, toggleSet(st.rev, v), REVN[v]));
+    Object.keys(VIL).forEach(v => chip($("#fVil"), v, toggleSet(st.vil, v)));
+    const sm = chip($("#fMore"), "мужчины", b => { st.sex = st.sex==="М" ? "" : "М"; sync(); });
+    const sf = chip($("#fMore"), "женщины", b => { st.sex = st.sex==="Ж" ? "" : "Ж"; sync(); });
+    function sync(){ sm.setAttribute("aria-pressed", st.sex==="М"); sf.setAttribute("aria-pressed", st.sex==="Ж"); }
+    chip($("#fMore"), "только из древа", b => { st.tree = !st.tree; b.setAttribute("aria-pressed", st.tree); });
+    chip($("#fMore"), "в нескольких ревизиях", b => { st.chain = !st.chain; b.setAttribute("aria-pressed", st.chain); });
+  }
+
+  function match(r, toks){
+    if(st.rev.size && !st.rev.has(r.r)) return false;
+    if(st.vil.size && ![...st.vil].some(v => VIL[v].includes(r.v))) return false;
+    if(st.sex && r.x !== st.sex) return false;
+    if(st.tree && !r.t) return false;
+    if(st.chain && byP.get(r.p).length < 2) return false;
+    for(const t of toks) if(!r._s.includes(t)) return false;
+    return true;
+  }
+
+  function render(){
+    const toks = norm(st.q).split(/\s+/).filter(Boolean);
+    const hits = R.filter(r => match(r, toks));
+    const list = $("#list"); list.innerHTML = "";
+    const c = document.createElement("div"); c.className = "count";
+    const pers = new Set(hits.map(r => r.p)).size;
+    c.textContent = hits.length ? `Найдено записей: ${hits.length} (людей: ${pers})` : "Ничего не найдено. Попробуйте часть имени: «салих», «кунак», «хисмет».";
+    list.appendChild(c);
+    const LIM = 300;
+    hits.slice(0, LIM).forEach(r => list.appendChild(row(r)));
+    if(hits.length > LIM){ const m = document.createElement("div"); m.className = "more"; m.textContent = `Показаны первые ${LIM}. Уточните запрос или включите фильтры.`; list.appendChild(m); }
+  }
+
+  function row(r){
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "rec" + (gone(r) ? " gone" : "") + (st.sel===r.id ? " sel" : ""); b.dataset.id = r.id;
+    const n = byP.get(r.p).length;
+    b.innerHTML = `<span class="yr">${esc(r.r)}</span>
+      <span class="nm"><b>${esc(fullName(r) || r.doc)}</b>${r.t ? `<span class="tag tree">${esc(r.t)}</span>` : ""}${n>1 ? `<span class="tag chain">×${n}</span>` : ""}
+      <small>${esc(r.v)}, семья №${esc(r.f || r.fp)} · ${esc(r.rel)}${r.out ? " · " + esc(r.out) : ""}</small></span>
+      <span class="age">${esc(ageStr(r))}<br>${esc(r.by)}</span>`;
+    b.addEventListener("click", () => select(r.id, true));
+    return b;
+  }
+
+  function select(id, push){
+    const r = byId.get(id); if(!r) return;
+    st.sel = id;
+    document.querySelectorAll(".rec.sel").forEach(e => e.classList.remove("sel"));
+    const e = document.querySelector(`.rec[data-id="${CSS.escape(id)}"]`); if(e) e.classList.add("sel");
+    if(push){ try{ history.replaceState(null, "", "#" + id); }catch(_){ location.hash = id; } }
+    card(r);
+    if(window.__tap&&window.matchMedia("(max-width:860px)").matches) $("#card").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function lnk(id, text){ return `<button type="button" class="link" data-go="${esc(id)}">${esc(text)}</button>`; }
+
+  function card(r){
+    const chain = byP.get(r.p).slice().sort((a,b) => a.r.localeCompare(b.r) || a.v.localeCompare(b.v));
+    const fam = (byFam.get(famKey(r)) || []);
+    const fa = r.fa && byId.get(r.fa), hu = r.hu && byId.get(r.hu);
+    const kv = [
+      ["Ревизия", `${REVN[r.r]} (${r.r}), ${r.d}`],
+      ["Деревня", r.v],
+      ["Семья", `№${r.f || "—"}${r.fp ? ` (по прошлой ревизии №${r.fp})` : ""}`],
+      ["Родство", r.rel + (r.w ? `, ${r.w}` : "")],
+      ["Лет", [r.ap ? `по прошлой ревизии ${r.ap}` : "", r.an ? `ныне ${r.an}` : ""].filter(Boolean).join("; ") || "—"],
+      ["Год рождения", r.by ? r.by + " (расчётный)" : "—"],
+      r.out ? ["Выбыл", r.out] : null,
+      r.rk ? ["Звание", r.rk] : null,
+      fa ? ["Отец", lnk(fa.id, fa.doc), true] : null,
+      hu ? ["Муж", lnk(hu.id, hu.doc), true] : null,
+      ["Источник", `лист ${r.l}, скан ${r.s}`],
+      ["Чтение", `<span class="conf">${esc(r.c)}</span>${r["var"] ? ` · варианты: ${esc(r["var"])}` : ""}`, true],
+      r.t ? ["В древе", `<span class="tag tree" style="margin:0">${esc(r.t)}</span>`, true] : null,
+      ["Код записи", `<span class="conf">${esc(r.id)}</span>`, true],
+    ].filter(Boolean);
+    $("#card").innerHTML = `
+      <div><h2>${esc(fullName(r) || r.doc)}</h2><p class="doc">«${esc(r.doc)}»</p></div>
+      <dl class="kv">${kv.map(([k,v,html]) => `<dt>${esc(k)}</dt><dd>${html ? v : esc(v)}</dd>`).join("")}</dl>
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+      <div><h3>По ревизиям${chain.length>1 ? "" : " — найден только в этой"}</h3>
+        <div class="timeline">${chain.map(c => `<div class="tl${c.id===r.id?" cur":""}"><div class="h">${esc(c.r)} · ${esc(c.v)}</div>
+          ${c.id===r.id ? `<div><b>${esc(c.doc)}</b></div>` : `<div>${lnk(c.id, c.doc)}</div>`}
+          <div class="r" style="color:var(--ink2);font-size:13px">семья №${esc(c.f || c.fp)} · ${esc(ageStr(c))}${c.out ? " · " + esc(c.out) : ""}</div></div>`).join("")}</div>
+        ${chain.length>1 ? `<p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0">Связи между ревизиями найдены автоматически по имени, возрасту и отцу или мужу. Сверяйте со сканами.</p>` : ""}
+      </div>
+      <div><h3>Двор: семья №${esc(r.f || r.fp)}, ${esc(r.r)}</h3>
+        <div class="house">${fam.map(m => `<div class="hm${m.id===r.id?" cur":""}${gone(m)?" gone":""}"><span>${m.id===r.id ? esc(m.doc) : lnk(m.id, m.doc)}${m.t ? `<span class="tag tree">${esc(m.t)}</span>` : ""}</span><span class="r">${esc(ageStr(m))}${m.out ? " · " + esc(m.out) : ""}</span></div>`).join("")}</div>
+      </div>`;
+    $("#card").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => select(b.dataset.go, true)));
+  }
+
+  function fromHash(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    if(h && byId.has(h)) select(h, false);
+  }
+
+  fetch("data/revizii.json").then(r => r.json()).then(js => {
+    R = js.rows.map(a => { const o = {}; js.cols.forEach((k,i) => o[k] = a[i]); return o; });
+    R.forEach(r => {
+      r._s = norm([r.n, r.o, r.z, r.doc, r["var"], r.t, r.id, r.rk, r.note].join(" "));
+      byId.set(r.id, r);
+      (byP.get(r.p) || byP.set(r.p, []).get(r.p)).push(r);
+      (byFam.get(famKey(r)) || byFam.set(famKey(r), []).get(famKey(r))).push(r);
+    });
+    const links = [...byP.values()].reduce((s,v) => s + v.length - 1, 0);
+    $("#facts").innerHTML = `<span><b>${R.length}</b> записей</span><span><b>7</b> сказок</span><span><b>${byP.size}</b> человек</span><span><b>${links}</b> связей между ревизиями</span><span><b>${R.filter(r=>r.t).length}</b> записей о людях из древа</span>`;
+    buildFilters();
+    let tm; $("#q").addEventListener("input", e => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value; render(); }, 120); });
+    if(!location.hash){ $("#q").value = "Мухаметсалих"; st.q = "Мухаметсалих"; }
+    render();
+    if(location.hash) fromHash(); else { const first = R.find(r => r.t === "P030"); if(first) select(first.id, false); }
+    window.addEventListener("hashchange", fromHash);
+  }).catch(() => { $("#list").innerHTML = '<div class="count">Не удалось загрузить данные (data.json). Обновите страницу.</div>'; });
+})();
+</script>
+
+
+<script src="site.js"></script></body></html>
