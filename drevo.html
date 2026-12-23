@@ -171,7 +171,7 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
 
   // ---------- helpers on data ----------
   function yr(s){var m=String(s||"").match(/(1[5-9]\d\d|20\d\d)/);return m?+m[1]:null;}
-  function life(p){if(!p||p.l)return p&&p.l?"данные скрыты":"";var b=yr(p.b),d=yr(p.d);if(!b&&!d)return p.d?"† ?":"";var dp=/^\s*(после|до)/i.exec(p.d||"");return (b?(String(p.b).trim().charAt(0)==="~"?"~":"")+b:"?")+" – "+(d?(dp?(dp[1].toLowerCase()==="после"?"после ":"до ")+d:d):(p.d?"?":""));}
+  function life(p){if(!p||p.l)return p&&p.l?"даты скрыты":"";var b=yr(p.b),d=yr(p.d);if(!b&&!d)return p.d?"† ?":"";var dp=/^\s*(после|до)/i.exec(p.d||"");return (b?(String(p.b).trim().charAt(0)==="~"?"~":"")+b:"?")+" – "+(d?(dp?(dp[1].toLowerCase()==="после"?"после ":"до ")+d:d):(p.d?"?":""));}
   var kidsIdx=new Map();
   function reindex(){kidsIdx=new Map();P.forEach(function(p,id){[p.f,p.m].forEach(function(par){if(par){if(!kidsIdx.has(par))kidsIdx.set(par,[]);kidsIdx.get(par).push(id);}});});}
   function kids(id){var a=(kidsIdx.get(id)||[]).filter(function(k){return P.has(k);});a=Array.from(new Set(a));a.sort(function(x,y){return (yr(P.get(x).b)||9999)-(yr(P.get(y).b)||9999)||String(P.get(x).n).localeCompare(P.get(y).n);});return a;}
@@ -613,7 +613,7 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
   // ---------- search, modes ----------
   var q=document.getElementById("q"), hits=document.getElementById("hits");
   q.addEventListener("input",function(){var s=q.value.trim().toLowerCase();if(s.length<2){hits.hidden=true;return;}
-    var r=[];P.forEach(function(p,id){if(!p.l&&((p.n||"")+" "+(p.v||"")).toLowerCase().indexOf(s)>=0)r.push(id);});r=r.slice(0,30);
+    var r=[];P.forEach(function(p,id){if(((p.n||"")+" "+(p.v||"")).toLowerCase().indexOf(s)>=0)r.push(id);});r=r.slice(0,30);
     hits.innerHTML=r.length?r.map(function(id){var p=P.get(id);return '<button type="button" data-hit="'+esc(id)+'">'+esc(p.n)+' <span class="sub">'+esc(life(p))+'</span></button>';}).join(""):'<div class="sub" style="padding:8px">Никого не нашлось — попробуйте другую форму имени.</div>';hits.hidden=false;});
   hits.addEventListener("click",function(e){var b=e.target.closest("[data-hit]");if(b){hits.hidden=true;q.value="";setFocus(b.getAttribute("data-hit"));}});
   document.addEventListener("click",function(e){if(!e.target.closest(".search"))hits.hidden=true;});
@@ -624,7 +624,7 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
   document.getElementById("dD").onchange=function(e){view.dD=+e.target.value;saveView();render(true);};
   document.querySelectorAll("[data-root]").forEach(function(b){b.onclick=function(){view.dD=15;document.getElementById("dD").value="15";view.mode="desc";setMode("desc");setFocus(b.getAttribute("data-root"));};});
   document.getElementById("add").onclick=function(){if(!canWrite){view.sel=null;pan.innerHTML='<p class="msg">Добавлять людей могут только те, кому дан доступ на редактирование этой страницы.</p>';return;}view.editing={id:null,pre:{}};panel();};
-  document.getElementById("legend").innerHTML=Object.keys(ST).filter(function(k){return k!=="contradicted";}).map(function(k){return '<span><i style="background:'+ST[k][1]+'"></i>'+ST[k][0]+'</span>';}).join("")+'<span><i style="background:var(--live)"></i>живущие, имя скрыто (пунктир)</span><span><i style="background:var(--kurai)"></i>брак</span><span><b style="color:var(--kurai)">★</b> фронтовик ВОВ</span><span><b style="color:var(--legend)">◆</b> репрессирован</span>';
+  document.getElementById("legend").innerHTML=Object.keys(ST).filter(function(k){return k!=="contradicted";}).map(function(k){return '<span><i style="background:'+ST[k][1]+'"></i>'+ST[k][0]+'</span>';}).join("")+'<span><i style="background:var(--live)"></i>живущие, только имя (пунктир)</span><span><i style="background:var(--kurai)"></i>брак</span><span><b style="color:var(--kurai)">★</b> фронтовик ВОВ</span><span><b style="color:var(--legend)">◆</b> репрессирован</span>';
   document.getElementById("dA").value=String(view.dA); document.getElementById("dD").value=String(view.dD);
   document.getElementById("m-hour").classList.toggle("on",view.mode==="hour"); document.getElementById("m-desc").classList.toggle("on",view.mode==="desc");
 
@@ -645,7 +645,7 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
       if(!snap.metadata.fromCache)clearTimeout(timer);
       snap.docChanges().forEach(function(ch){ if(ch.type==="removed")P.delete(ch.doc.id); else P.set(ch.doc.id,Object.assign({},ch.doc.data())); });
       reindex();
-      sub.textContent="1-е Иткулово и Кинзябулатово · "+P.size+" человек · "+(canWrite?"можно редактировать":"имена живущих скрыты");
+      sub.textContent="1-е Иткулово и Кинзябулатово · "+P.size+" человек · "+(canWrite?"можно редактировать":"о живущих только имена");
       if(snap.empty&&!snap.metadata.fromCache){setState("В базе пока никого нет. Нажмите «+ Новый человек», чтобы начать.");}
       else setState(snap.metadata.fromCache?"Показана сохранённая копия, обновляю…":"");
       if(!busy){render(first);if(!view.editing)panel();}

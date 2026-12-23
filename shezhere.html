@@ -98,7 +98,7 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
   <header class="top">
     <span class="mono muted">1-е Иткулово (Ямашево) · Бурзянская волость · сводное дело</span>
     <h1>Шежере Азаматовых</h1>
-    <p class="lede">Единое древо из всех собранных материалов: ревизских сказок 1816, 1834 и 1859 годов по Иткулову и Кинзябулатову, родословных схем по ревизиям, рукописного и расписных шежере, xmind-схемы, GEDCOM из MyHeritage, портала «Быуындар бәйләнеше», Книги памяти и ЦАМО. У каждого человека и каждой связи указаны источники и степень доказанности. Имена живущих скрыты.</p>
+    <p class="lede">Единое древо из всех собранных материалов: ревизских сказок 1816, 1834 и 1859 годов по Иткулову и Кинзябулатову, родословных схем по ревизиям, рукописного и расписных шежере, xmind-схемы, GEDCOM из MyHeritage, портала «Быуындар бәйләнеше», Книги памяти и ЦАМО. У каждого человека и каждой связи указаны источники и степень доказанности. О живущих показаны только имена.</p>
     <div class="stats" id="stats"></div>
     <div class="legend" id="legend"></div>
   </header>
@@ -221,7 +221,7 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
     let h="";
     h+=`<div><div class="rowlabel">Родители</div><div class="row">${ps.length?ps.map(e=>btn(e.p,(e.r==="f"?"отец":"мать"))+"").join(""):'<span class="muted">не известны</span>'}</div>${ps.filter(e=>e.nt||e.st).map(e=>`<p class="relnote">${e.r==="f"?"Отец":"Мать"}: ${chip(e.st)} <span class="mono">${esc(e.src)}</span> ${esc(e.nt||"")}</p>`).join("")}</div>`;
     h+=`<div class="focus"><h3>${esc(p.n)}</h3>`;
-    if(p.l){ h+=`<p class="muted">Имя и данные скрыты: человек живёт сейчас или мог бы жить.</p>`; }
+    if(p.l){ h+=`<p class="muted">Показано только имя: человек живёт сейчас или мог бы жить.</p>`; }
     else{
       h+=`<div>${chip(p.st)}</div><dl class="kv">`;
       if(p.v) h+=`<dt>Варианты имени</dt><dd>${esc(p.v)}</dd>`;
@@ -242,7 +242,7 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
   document.addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b){ e.preventDefault(); show(b.dataset.go,!b.closest("#ex")&&!b.closest("#hits")); }});
   const q=document.getElementById("q"), hits=document.getElementById("hits");
   q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase(); if(s.length<2){hits.innerHTML="";return;}
-    const r=D.persons.filter(p=>!p.l&&((p.n||"")+" "+(p.v||"")).toLowerCase().includes(s)).slice(0,24);
+    const r=D.persons.filter(p=>((p.n||"")+" "+(p.v||"")).toLowerCase().includes(s)).slice(0,24);
     hits.innerHTML=r.length?r.map(p=>btn(p.id)).join(""):'<span class="muted">Никого не нашлось. Попробуйте другую форму имени: Мухаметьян/Мухамедьян, Гатау/Гетав.</span>';});
   show("P050",false);
 
