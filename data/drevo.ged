@@ -1281,7 +1281,10 @@
 0 @I137@ INDI
 1 NAME Исхак Янузакович Азаматов
 1 SEX M
-1 NOTE Источники: S06;S13
+1 NOTE Гипотеза (24.12.2026): в списке пропавших без вести 29-го Сибирского стрелкового полка за 23 января – 26 февраля 1915 г. есть стрелок Искак Азаматов из 1-й Бурзянской волости, «Первый Иркуль» (РГВИА, 
+2 CONC ф. 16196, оп. 1, д. 778; https://gwar.mil.ru/heroes/chelovek_donesenie14427957/). «Первый Иркуль» почти наверняка искажённое 1-е Иткулово: на той же странице списка с той же датой записан Сибагат Шари
+2 CONC пов из д. Иткулова. Другого Исхака Азаматова в древе нет, но отчество в документе не указано. Проверить по скану и метрикам.
+1 NOTE Источники: S06;S13;S26
 1 FAMC @F91@
 0 @I138@ INDI
 1 NAME Хабибулла Янузакович Азаматов
@@ -6665,6 +6668,14 @@
 1 NOTE Фронтовик из списка уроженцев 1-го Иткулова (база «Память народа»).
 1 NOTE Источники: S26b
 0 @I710@ INDI
+1 NAME Файзулла Азаматов, солдат Первой мировой
+1 SEX M
+1 NOTE Две карточки, вероятно, одного человека: тот же полк и та же волость. Именной список потерь 188-го Карсского полка за 30 июня – 1 июля 1916 г.: «Азаматов Файзула», пропал без вести у д. Олеша, деревня
+2 CONC  рождения не указана (РГВИА, ф. 16196, оп. 1, д. 360; https://gwar.mil.ru/heroes/chelovek_donesenie12434104/). Госпитальная карточка: «Азаматов Фейзулла», ранен, Австрийский фронт, 14.09.1916, родом и
+2 CONC з «Околова 1» (https://gwar.mil.ru/heroes/chelovek_gospital238430/). «Околова 1», вероятно, искажённое 1-е Иткулово. Отчества нет, поэтому с родителями не связан. Возможный кандидат: Фазулла Ибрагимов
+2 CONC ич (P088), год его рождения неизвестен. Файзулла Ибрагимович (V016) подходит, только если его год рождения 1925 ошибочен.
+1 NOTE Источники: S26
+0 @I711@ INDI
 1 NAME Байрас Азаматов
 1 SEX M
 1 BIRT
@@ -6672,649 +6683,649 @@
 2 NOTE 25.02.1998
 1 FAMC @F181@
 1 FAMS @F182@
-0 @I711@ INDI
+0 @I712@ INDI
 1 NAME Сумбуль Хасанова (Азаматова)
 1 SEX F
 1 FAMC @F123@
 1 FAMS @F181@
-0 @I712@ INDI
+0 @I713@ INDI
 1 NAME Фаниль Азаматов
 1 SEX M
 1 FAMC @F7@
 1 FAMS @F181@
-0 @I713@ INDI
+0 @I714@ INDI
 1 NAME Тайфур Азаматов
 1 SEX M
 1 FAMC @F181@
-0 @I714@ INDI
+0 @I715@ INDI
 1 NAME Аделя Азаматов
 1 SEX F
 1 FAMC @F181@
-0 @I715@ INDI
+0 @I716@ INDI
 1 NAME Булат Азаматов
 1 SEX M
 1 FAMC @F7@
 1 FAMS @F183@
 1 FAMS @F184@
-0 @I716@ INDI
+0 @I717@ INDI
 1 NAME Ильдар Азаматов
 1 SEX M
 1 FAMS @F62@
 1 FAMC @F184@
-0 @I717@ INDI
+0 @I718@ INDI
 1 NAME Загира (Азаматова)
 1 SEX F
 1 FAMS @F183@
-0 @I718@ INDI
+0 @I719@ INDI
 1 NAME Элиза Исянгулова (Азаматова)
 1 SEX F
 1 FAMS @F62@
 1 FAMC @F185@
-0 @I719@ INDI
+0 @I720@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F91@
-0 @I720@ INDI
+0 @I721@ INDI
 1 NAME Азамат Азаматов
 1 SEX M
 1 FAMC @F4@
 1 FAMS @F186@
-0 @I721@ INDI
+0 @I722@ INDI
 1 NAME Арсен Азаматов
 1 SEX M
 1 FAMC @F186@
 1 FAMS @F187@
-0 @I722@ INDI
+0 @I723@ INDI
 1 NAME Кунсылу Хасанова (Азаматова)
 1 SEX F
 1 FAMS @F186@
-0 @I723@ INDI
+0 @I724@ INDI
 1 NAME Рустам Азаматов
 1 SEX M
 1 FAMC @F186@
 1 FAMS @F188@
-0 @I724@ INDI
+0 @I725@ INDI
 1 NAME Айрат Азаматов
 1 SEX M
 1 FAMC @F186@
 1 FAMS @F189@
-0 @I725@ INDI
+0 @I726@ INDI
 1 NAME Альфина Мунасипова (Азаматова)
 1 SEX F
 1 FAMS @F187@
-0 @I726@ INDI
+0 @I727@ INDI
 1 NAME Нияз Азаматов
 1 SEX M
 1 FAMC @F187@
-0 @I727@ INDI
+0 @I728@ INDI
 1 NAME Фаниля (Азаматова)
 1 SEX F
 1 FAMS @F189@
-0 @I728@ INDI
+0 @I729@ INDI
 1 NAME Лилия (Азаматова)
 1 SEX F
 1 FAMS @F188@
-0 @I729@ INDI
+0 @I730@ INDI
 1 NAME Азат Азаматов
 1 SEX M
 1 FAMC @F4@
 1 FAMS @F190@
-0 @I730@ INDI
+0 @I731@ INDI
 1 NAME Ахат Азаматов
 1 SEX M
 1 FAMC @F100@
-0 @I731@ INDI
+0 @I732@ INDI
 1 NAME (имя неизвестно)
 1 SEX M
 1 FAMS @F100@
-0 @I732@ INDI
+0 @I733@ INDI
 1 NAME Юлай Азаматов
 1 SEX M
 1 FAMC @F100@
 1 FAMS @F191@
-0 @I733@ INDI
+0 @I734@ INDI
 1 NAME Айгиз Азаматов
 1 SEX M
 1 FAMC @F190@
-0 @I734@ INDI
+0 @I735@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F190@
-0 @I735@ INDI
+0 @I736@ INDI
 1 NAME Гульдания Азаматов (Мулюкова)
 1 SEX F
 1 FAMC @F190@
-0 @I736@ INDI
+0 @I737@ INDI
 1 NAME Раниф Хасанов
 1 SEX M
 1 FAMC @F123@
 1 FAMS @F192@
-0 @I737@ INDI
+0 @I738@ INDI
 1 NAME Альбина Аралбаева (Хасанова)
 1 SEX F
 1 FAMS @F192@
 1 FAMC @F193@
-0 @I738@ INDI
+0 @I739@ INDI
 1 NAME Наркас Хасанова
 1 SEX F
 1 FAMC @F192@
-0 @I739@ INDI
+0 @I740@ INDI
 1 NAME Данис Хасанов
 1 SEX M
 1 FAMC @F192@
-0 @I740@ INDI
+0 @I741@ INDI
 1 NAME Айсар Хасанов
 1 SEX M
 1 FAMC @F192@
-0 @I741@ INDI
+0 @I742@ INDI
 1 NAME Азат Аралбаев
 1 SEX M
 1 FAMS @F193@
 1 FAMC @F194@
-0 @I742@ INDI
+0 @I743@ INDI
 1 NAME Валима (Аралбаева)
 1 SEX F
 1 FAMS @F193@
-0 @I743@ INDI
+0 @I744@ INDI
 1 NAME Зульфия Аралбаева
 1 SEX F
 1 FAMC @F193@
-0 @I744@ INDI
+0 @I745@ INDI
 1 NAME Ишбулды Аралбаев
 1 SEX M
 1 FAMS @F194@
-0 @I745@ INDI
+0 @I746@ INDI
 1 NAME Асия Хасанов (Гадельмурзина)
 1 SEX F
 1 FAMC @F122@
 1 FAMS @F195@
-0 @I746@ INDI
+0 @I747@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F122@
-0 @I747@ INDI
+0 @I748@ INDI
 1 NAME Фуат Гадельмирузин
 1 SEX M
 1 FAMS @F195@
 1 FAMC @F196@
-0 @I748@ INDI
+0 @I749@ INDI
 1 NAME Хусаин Гадельмирузин
 1 SEX M
 1 NOTE Отождествление фронтовика с Хусаином Гадельмурзиным из MyHeritage — вероятное (совпадают имя, фамилия, село).
 1 NOTE Источники: S26b
 1 FAMS @F196@
-0 @I749@ INDI
+0 @I750@ INDI
 1 NAME Азамат Гадельмирузин
 1 SEX M
 1 FAMC @F196@
-0 @I750@ INDI
+0 @I751@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F196@
-0 @I751@ INDI
+0 @I752@ INDI
 1 NAME Ражап Азаматов
 1 SEX M
 1 FAMC @F7@
 1 FAMS @F60@
-0 @I752@ INDI
+0 @I753@ INDI
 1 NAME Гульназ Буранбаева (Азаматова)
 1 SEX F
 1 FAMC @F5@
 1 FAMS @F60@
-0 @I753@ INDI
+0 @I754@ INDI
 1 NAME Сарьян Азаматов
 1 SEX M
 1 FAMC @F60@
 1 FAMS @F61@
-0 @I754@ INDI
+0 @I755@ INDI
 1 NAME Айзиля Азаматов
 1 SEX F
 1 FAMC @F61@
-0 @I755@ INDI
+0 @I756@ INDI
 1 NAME Расиля (Азаматова)
 1 SEX F
 1 FAMS @F61@
-0 @I756@ INDI
+0 @I757@ INDI
 1 NAME Ильяс Азаматов
 1 SEX M
 1 FAMC @F61@
-0 @I757@ INDI
+0 @I758@ INDI
 1 NAME Рим Буранбаев
 1 SEX M
 1 FAMC @F5@
 1 FAMS @F197@
-0 @I758@ INDI
+0 @I759@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F5@
 1 FAMS @F59@
-0 @I759@ INDI
+0 @I760@ INDI
 1 NAME Байрас Буранбаев
 1 SEX M
 1 FAMC @F197@
-0 @I760@ INDI
+0 @I761@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F197@
-0 @I761@ INDI
+0 @I762@ INDI
 1 NAME Гульюзум Буранбаева
 1 SEX F
 1 FAMC @F197@
-0 @I762@ INDI
+0 @I763@ INDI
 1 NAME Римма (Буранбаев)
 1 SEX F
 1 FAMS @F6@
-0 @I763@ INDI
+0 @I764@ INDI
 1 NAME Ильяс Буранбаев
 1 SEX M
 1 FAMC @F6@
-0 @I764@ INDI
+0 @I765@ INDI
 1 NAME Фанзиль Буранбаев
 1 SEX M
 1 FAMC @F6@
-0 @I765@ INDI
+0 @I766@ INDI
 1 NAME Шавкат Азаматов
 1 SEX M
 1 FAMC @F7@
 1 FAMS @F198@
-0 @I766@ INDI
+0 @I767@ INDI
 1 NAME Гульдар (Азаматова)
 1 SEX F
 1 FAMS @F198@
-0 @I767@ INDI
+0 @I768@ INDI
 1 NAME Шагит Азаматов
 1 SEX M
 1 FAMC @F198@
-0 @I768@ INDI
+0 @I769@ INDI
 1 NAME Айгуль Азаматова
 1 SEX F
 1 FAMC @F198@
-0 @I769@ INDI
+0 @I770@ INDI
 1 NAME Тагир Исянгулов
 1 SEX M
 1 FAMS @F185@
-0 @I770@ INDI
+0 @I771@ INDI
 1 NAME Инеза Исянгулова
 1 SEX F
 1 FAMC @F185@
-0 @I771@ INDI
+0 @I772@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F185@
-0 @I772@ INDI
+0 @I773@ INDI
 1 NAME Ильнара Азаматова (Утарбаева)
 1 SEX F
 1 FAMC @F183@
 1 FAMS @F199@
-0 @I773@ INDI
+0 @I774@ INDI
 1 NAME Ягафар Утарбаев
 1 SEX M
 1 FAMS @F199@
-0 @I774@ INDI
+0 @I775@ INDI
 1 NAME Эльвина Утарбаева
 1 SEX F
 1 FAMC @F199@
-0 @I775@ INDI
+0 @I776@ INDI
 1 NAME Гульнара Утарбаев
 1 SEX F
 1 FAMC @F199@
-0 @I776@ INDI
+0 @I777@ INDI
 1 NAME Айдар Утарбаев
 1 SEX M
 1 FAMC @F199@
-0 @I777@ INDI
+0 @I778@ INDI
 1 NAME Зульфия (Азаматова)
 1 SEX F
 1 FAMS @F8@
-0 @I778@ INDI
+0 @I779@ INDI
 1 NAME Гульнара Азаматова
 1 SEX F
 1 FAMC @F8@
-0 @I779@ INDI
+0 @I780@ INDI
 1 NAME Гузель (Азаматова)
 1 SEX F
 1 FAMS @F191@
-0 @I780@ INDI
+0 @I781@ INDI
 1 NAME Нуриман Азаматов
 1 SEX M
 1 FAMS @F63@
 1 FAMC @F191@
-0 @I781@ INDI
+0 @I782@ INDI
 1 NAME Гильман Азаматов
 1 SEX M
 1 FAMC @F191@
-0 @I782@ INDI
+0 @I783@ INDI
 1 NAME Нурмухамет Азаматов
 1 SEX M
 1 FAMC @F191@
-0 @I783@ INDI
+0 @I784@ INDI
 1 NAME Руслан Азаматов
 1 SEX M
 1 FAMC @F191@
-0 @I784@ INDI
+0 @I785@ INDI
 1 NAME Амина Азаматова
 1 SEX F
 1 FAMC @F191@
-0 @I785@ INDI
+0 @I786@ INDI
 1 NAME Анжелла Азаматова
 1 SEX F
 1 FAMC @F191@
-0 @I786@ INDI
+0 @I787@ INDI
 1 NAME Руфина Азаматова
 1 SEX F
 1 FAMC @F191@
-0 @I787@ INDI
+0 @I788@ INDI
 1 NAME Батыр Азаматов
 1 SEX M
 1 FAMC @F191@
-0 @I788@ INDI
+0 @I789@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F68@
-0 @I789@ INDI
+0 @I790@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F64@
 1 FAMS @F65@
-0 @I790@ INDI
+0 @I791@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F86@
-0 @I791@ INDI
+0 @I792@ INDI
 1 NAME Марат Азаматов
 1 SEX M
 1 FAMC @F10@
 1 FAMS @F200@
-0 @I792@ INDI
+0 @I793@ INDI
 1 NAME Булат Азаматов
 1 SEX M
 1 FAMC @F10@
 1 FAMS @F15@
-0 @I793@ INDI
+0 @I794@ INDI
 1 NAME Азат Азаматов
 1 SEX M
 1 FAMC @F10@
 1 FAMS @F201@
-0 @I794@ INDI
+0 @I795@ INDI
 1 NAME Азамат Азаматов
 1 SEX M
 1 FAMC @F10@
 1 FAMS @F202@
-0 @I795@ INDI
+0 @I796@ INDI
 1 NAME Иршат Азаматов
 1 SEX M
 1 FAMC @F10@
 1 FAMS @F203@
-0 @I796@ INDI
+0 @I797@ INDI
 1 NAME (имя неизвестно) (Азаматов)
 1 SEX F
 1 FAMS @F11@
-0 @I797@ INDI
+0 @I798@ INDI
 1 NAME Сайма Бадретдинова (Азаматова)
 1 SEX F
 1 FAMC @F19@
 1 FAMS @F200@
-0 @I798@ INDI
+0 @I799@ INDI
 1 NAME Юлия Азаматова (Нуриахметова)
 1 SEX F
 1 FAMC @F200@
 1 FAMS @F204@
 1 FAMS @F205@
-0 @I799@ INDI
+0 @I800@ INDI
 1 NAME Галина Азаматова (Ганеева)
 1 SEX F
 1 FAMC @F200@
 1 FAMS @F206@
-0 @I800@ INDI
+0 @I801@ INDI
 1 NAME Руслан Азаматов
 1 SEX M
 1 FAMC @F15@
 1 FAMS @F207@
-0 @I801@ INDI
+0 @I802@ INDI
 1 NAME Зульфия Азаматова (Ахмерова)
 1 SEX F
 1 FAMC @F15@
 1 FAMS @F208@
-0 @I802@ INDI
+0 @I803@ INDI
 1 NAME Аниса Алибаева (Азаматова)
 1 SEX F
 1 FAMS @F201@
-0 @I803@ INDI
+0 @I804@ INDI
 1 NAME Азалия Азаматова (Юлдашбаева)
 1 SEX F
 1 FAMC @F201@
 1 FAMS @F209@
-0 @I804@ INDI
+0 @I805@ INDI
 1 NAME Алина Азаматова (Сафаргалин)
 1 SEX F
 1 FAMC @F201@
 1 FAMS @F210@
-0 @I805@ INDI
+0 @I806@ INDI
 1 NAME Нажия (Азаматова)
 1 SEX F
 1 FAMS @F202@
-0 @I806@ INDI
+0 @I807@ INDI
 1 NAME Артур Азаматов
 1 SEX M
 1 FAMC @F202@
 1 FAMS @F211@
-0 @I807@ INDI
+0 @I808@ INDI
 1 NAME Айдар Азаматов
 1 SEX M
 1 FAMC @F202@
 1 FAMS @F212@
-0 @I808@ INDI
+0 @I809@ INDI
 1 NAME Аида Азаматова (Григорьева)
 1 SEX F
 1 FAMC @F202@
 1 FAMS @F213@
-0 @I809@ INDI
+0 @I810@ INDI
 1 NAME Гузель (Азаматова)
 1 SEX F
 1 FAMS @F203@
-0 @I810@ INDI
+0 @I811@ INDI
 1 NAME (имя неизвестно)
 1 SEX M
 1 FAMS @F12@
-0 @I811@ INDI
+0 @I812@ INDI
 1 NAME Нурислам
 1 SEX M
 1 FAMC @F12@
-0 @I812@ INDI
-1 NAME (имя неизвестно)
-1 SEX M
-1 FAMS @F13@
 0 @I813@ INDI
 1 NAME (имя неизвестно)
 1 SEX M
-1 FAMC @F13@
+1 FAMS @F13@
 0 @I814@ INDI
+1 NAME (имя неизвестно)
+1 SEX M
+1 FAMC @F13@
+0 @I815@ INDI
 1 NAME Иван Григорьев
 1 SEX M
 1 FAMS @F213@
-0 @I815@ INDI
+0 @I816@ INDI
 1 NAME Дарья Ханьжина (Азаматова)
 1 SEX F
 1 FAMS @F211@
-0 @I816@ INDI
+0 @I817@ INDI
 1 NAME Алиса Азаматова
 1 SEX F
 1 FAMC @F211@
-0 @I817@ INDI
+0 @I818@ INDI
 1 NAME Оксана (Азаматова)
 1 SEX F
 1 FAMS @F212@
-0 @I818@ INDI
+0 @I819@ INDI
 1 NAME Вероника Азаматова
 1 SEX F
 1 FAMC @F212@
-0 @I819@ INDI
+0 @I820@ INDI
 1 NAME Ирек Нуриахметов
 1 SEX M
 1 FAMS @F204@
-0 @I820@ INDI
+0 @I821@ INDI
 1 NAME Юнир Калимуллин
 1 SEX M
 1 FAMS @F205@
-0 @I821@ INDI
+0 @I822@ INDI
 1 NAME Арина Нуриахметова
 1 SEX F
 1 FAMC @F204@
-0 @I822@ INDI
+0 @I823@ INDI
 1 NAME София Калимуллина
 1 SEX F
 1 FAMC @F205@
-0 @I823@ INDI
+0 @I824@ INDI
 1 NAME Руслан Ганеев
 1 SEX M
 1 FAMS @F206@
-0 @I824@ INDI
+0 @I825@ INDI
 1 NAME Гузель Максютова (Азаматова)
 1 SEX F
 1 FAMS @F207@
-0 @I825@ INDI
+0 @I826@ INDI
 1 NAME Амир Азаматов
 1 SEX M
 1 FAMC @F207@
-0 @I826@ INDI
+0 @I827@ INDI
 1 NAME Самира Азаматова
 1 SEX F
 1 FAMC @F207@
-0 @I827@ INDI
+0 @I828@ INDI
 1 NAME Лаяна Азаматова
 1 SEX F
 1 FAMC @F207@
-0 @I828@ INDI
+0 @I829@ INDI
 1 NAME Анвар Ахмеров
 1 SEX M
 1 FAMS @F208@
-0 @I829@ INDI
+0 @I830@ INDI
 1 NAME Данил Ахмеров
 1 SEX M
 1 FAMC @F208@
-0 @I830@ INDI
+0 @I831@ INDI
 1 NAME Аделина Ахмерова
 1 SEX F
 1 FAMC @F208@
-0 @I831@ INDI
+0 @I832@ INDI
 1 NAME Алмаз Ахмеров
 1 SEX M
 1 FAMC @F208@
-0 @I832@ INDI
+0 @I833@ INDI
 1 NAME Азамат Юлдашбаев
 1 SEX M
 1 FAMS @F209@
-0 @I833@ INDI
+0 @I834@ INDI
 1 NAME Рамазан Юлдашбаев
 1 SEX M
 1 FAMC @F209@
-0 @I834@ INDI
+0 @I835@ INDI
 1 NAME Мадина Юлдашбаева
 1 SEX F
 1 FAMC @F209@
-0 @I835@ INDI
+0 @I836@ INDI
 1 NAME Шамиль Юлдашбаев
 1 SEX M
 1 FAMC @F209@
-0 @I836@ INDI
+0 @I837@ INDI
 1 NAME Фанзиль Сафаргалин
 1 SEX M
 1 FAMS @F210@
-0 @I837@ INDI
+0 @I838@ INDI
 1 NAME Урал Бикчантаев
 1 SEX M
 1 FAMC @F16@
-0 @I838@ INDI
+0 @I839@ INDI
 1 NAME Рамиль Бикчантаев
 1 SEX M
 1 FAMC @F16@
-0 @I839@ INDI
+0 @I840@ INDI
 1 NAME Рауза (Шарипова)
 1 SEX F
 1 FAMS @F17@
-0 @I840@ INDI
+0 @I841@ INDI
 1 NAME Земфира Шарипова
 1 SEX F
 1 FAMC @F17@
-0 @I841@ INDI
+0 @I842@ INDI
 1 NAME Гузель Шарипова
 1 SEX F
 1 FAMC @F17@
-0 @I842@ INDI
+0 @I843@ INDI
 1 NAME Риза Шарипов
 1 SEX M
 1 FAMC @F17@
-0 @I843@ INDI
+0 @I844@ INDI
 1 NAME Флюра Загафуранова
 1 SEX F
 1 FAMC @F18@
-0 @I844@ INDI
+0 @I845@ INDI
 1 NAME Айзиля Мулюкова (Азаматова)
 1 SEX F
 1 FAMS @F182@
 1 FAMC @F214@
-0 @I845@ INDI
+0 @I846@ INDI
 1 NAME Лилия (Мулюкова)
 1 SEX F
 1 FAMC @F20@
 1 FAMS @F214@
-0 @I846@ INDI
+0 @I847@ INDI
 1 NAME Ишмурат Мулюков
 1 SEX M
 1 FAMC @F22@
 1 FAMS @F214@
-0 @I847@ INDI
+0 @I848@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F20@
-0 @I848@ INDI
+0 @I849@ INDI
 1 NAME Нурзиля Мулюкова
 1 SEX F
 1 FAMC @F214@
-0 @I849@ INDI
+0 @I850@ INDI
 1 NAME Рамазан Мулюкова
 1 SEX M
 1 FAMS @F58@
 1 FAMC @F214@
-0 @I850@ INDI
+0 @I851@ INDI
 1 NAME Ынйыгуль Мулюкова
 1 SEX F
 1 FAMC @F214@
-0 @I851@ INDI
+0 @I852@ INDI
 1 NAME Алсу Мулюкова (Кужабаева)
 1 SEX F
 1 FAMS @F57@
 1 FAMC @F214@
-0 @I852@ INDI
+0 @I853@ INDI
 1 NAME Динир Кужабаев
 1 SEX M
 1 FAMS @F57@
-0 @I853@ INDI
+0 @I854@ INDI
 1 NAME Батыр Кужабаев
 1 SEX M
 1 FAMC @F57@
-0 @I854@ INDI
+0 @I855@ INDI
 1 NAME Асма Хакимова (Мулюкова)
 1 SEX F
 1 FAMS @F22@
 1 FAMC @F28@
-0 @I855@ INDI
+0 @I856@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F25@
-0 @I856@ INDI
+0 @I857@ INDI
 1 NAME Гильмияза
 1 SEX F
 1 FAMS @F32@
-0 @I857@ INDI
+0 @I858@ INDI
 1 NAME Фаниль Файзуллин
 1 SEX M
 1 FAMC @F33@
-0 @I858@ INDI
+0 @I859@ INDI
 1 NAME (имя неизвестно)
 1 SEX F
 1 FAMS @F33@
-0 @I859@ INDI
+0 @I860@ INDI
 1 NAME Хадия Байрасовна Азаматова
 1 SEX M
 1 FAMC @F182@
@@ -7340,31 +7351,31 @@
 1 HUSB @I128@
 1 WIFE @I7@
 1 CHIL @I8@
-1 CHIL @I720@
-1 CHIL @I729@
+1 CHIL @I721@
+1 CHIL @I730@
 0 @F5@ FAM
 1 HUSB @I127@
-1 WIFE @I758@
+1 WIFE @I759@
 1 CHIL @I9@
-1 CHIL @I752@
-1 CHIL @I757@
+1 CHIL @I753@
+1 CHIL @I758@
 0 @F6@ FAM
 1 HUSB @I9@
-1 WIFE @I762@
-1 CHIL @I763@
+1 WIFE @I763@
 1 CHIL @I764@
+1 CHIL @I765@
 0 @F7@ FAM
 1 HUSB @I130@
 1 WIFE @I131@
 1 CHIL @I10@
-1 CHIL @I712@
-1 CHIL @I715@
-1 CHIL @I751@
-1 CHIL @I765@
+1 CHIL @I713@
+1 CHIL @I716@
+1 CHIL @I752@
+1 CHIL @I766@
 0 @F8@ FAM
 1 HUSB @I10@
-1 WIFE @I777@
-1 CHIL @I778@
+1 WIFE @I778@
+1 CHIL @I779@
 0 @F9@ FAM
 1 HUSB @I16@
 1 WIFE @I17@
@@ -7376,66 +7387,66 @@
 0 @F10@ FAM
 1 HUSB @I145@
 1 WIFE @I11@
-1 CHIL @I791@
 1 CHIL @I792@
 1 CHIL @I793@
 1 CHIL @I794@
 1 CHIL @I795@
+1 CHIL @I796@
 0 @F11@ FAM
 1 HUSB @I146@
-1 WIFE @I796@
+1 WIFE @I797@
 1 CHIL @I12@
 1 CHIL @I13@
 1 CHIL @I14@
 1 CHIL @I15@
 0 @F12@ FAM
-1 HUSB @I810@
+1 HUSB @I811@
 1 WIFE @I12@
-1 CHIL @I811@
+1 CHIL @I812@
 0 @F13@ FAM
-1 HUSB @I812@
+1 HUSB @I813@
 1 WIFE @I13@
-1 CHIL @I813@
+1 CHIL @I814@
 0 @F14@ FAM
 1 HUSB @I26@
 1 WIFE @I27@
 1 CHIL @I18@
 0 @F15@ FAM
-1 HUSB @I792@
+1 HUSB @I793@
 1 WIFE @I18@
 1 CHIL @I19@
-1 CHIL @I800@
 1 CHIL @I801@
+1 CHIL @I802@
 0 @F16@ FAM
 1 HUSB @I28@
 1 WIFE @I20@
-1 CHIL @I837@
 1 CHIL @I838@
+1 CHIL @I839@
 0 @F17@ FAM
 1 HUSB @I22@
-1 WIFE @I839@
-1 CHIL @I840@
+1 WIFE @I840@
 1 CHIL @I841@
 1 CHIL @I842@
+1 CHIL @I843@
 0 @F18@ FAM
 1 HUSB @I29@
 1 WIFE @I23@
-1 CHIL @I843@
+1 CHIL @I844@
 0 @F19@ FAM
 1 HUSB @I24@
 1 WIFE @I25@
-1 CHIL @I797@
+1 CHIL @I798@
 0 @F20@ FAM
 1 HUSB @I30@
-1 WIFE @I847@
-1 CHIL @I845@
+1 WIFE @I848@
+1 CHIL @I846@
 0 @F21@ FAM
 1 HUSB @I33@
 1 CHIL @I32@
 0 @F22@ FAM
 1 HUSB @I32@
-1 WIFE @I854@
-1 CHIL @I846@
+1 WIFE @I855@
+1 CHIL @I847@
 0 @F23@ FAM
 1 HUSB @I34@
 1 CHIL @I33@
@@ -7444,7 +7455,7 @@
 1 CHIL @I34@
 0 @F25@ FAM
 1 HUSB @I36@
-1 WIFE @I855@
+1 WIFE @I856@
 1 CHIL @I35@
 1 CHIL @I37@
 0 @F26@ FAM
@@ -7458,7 +7469,7 @@
 1 WIFE @I45@
 1 CHIL @I46@
 1 CHIL @I47@
-1 CHIL @I854@
+1 CHIL @I855@
 0 @F29@ FAM
 1 HUSB @I41@
 1 CHIL @I40@
@@ -7471,12 +7482,12 @@
 1 CHIL @I42@
 0 @F32@ FAM
 1 HUSB @I48@
-1 WIFE @I856@
+1 WIFE @I857@
 1 CHIL @I45@
 0 @F33@ FAM
 1 HUSB @I47@
-1 WIFE @I858@
-1 CHIL @I857@
+1 WIFE @I859@
+1 CHIL @I858@
 0 @F34@ FAM
 1 HUSB @I82@
 1 CHIL @I49@
@@ -7579,45 +7590,45 @@
 1 CHIL @I464@
 1 CHIL @I466@
 0 @F57@ FAM
-1 HUSB @I852@
-1 WIFE @I851@
+1 HUSB @I853@
+1 WIFE @I852@
 1 CHIL @I68@
-1 CHIL @I853@
+1 CHIL @I854@
 0 @F58@ FAM
-1 HUSB @I849@
+1 HUSB @I850@
 1 WIFE @I69@
 0 @F59@ FAM
 1 HUSB @I70@
-1 WIFE @I758@
+1 WIFE @I759@
 0 @F60@ FAM
-1 HUSB @I751@
-1 WIFE @I752@
+1 HUSB @I752@
+1 WIFE @I753@
 1 CHIL @I71@
 1 CHIL @I72@
-1 CHIL @I753@
-0 @F61@ FAM
-1 HUSB @I753@
-1 WIFE @I755@
-1 CHIL @I73@
 1 CHIL @I754@
-1 CHIL @I756@
+0 @F61@ FAM
+1 HUSB @I754@
+1 WIFE @I756@
+1 CHIL @I73@
+1 CHIL @I755@
+1 CHIL @I757@
 0 @F62@ FAM
-1 HUSB @I716@
-1 WIFE @I718@
+1 HUSB @I717@
+1 WIFE @I719@
 1 CHIL @I74@
 1 CHIL @I75@
 0 @F63@ FAM
-1 HUSB @I780@
+1 HUSB @I781@
 1 CHIL @I76@
 0 @F64@ FAM
 1 HUSB @I78@
-1 WIFE @I789@
+1 WIFE @I790@
 1 CHIL @I77@
 1 CHIL @I79@
 1 CHIL @I80@
 0 @F65@ FAM
 1 HUSB @I77@
-1 WIFE @I789@
+1 WIFE @I790@
 1 CHIL @I81@
 0 @F66@ FAM
 1 HUSB @I77@
@@ -7627,7 +7638,7 @@
 1 CHIL @I83@
 0 @F68@ FAM
 1 HUSB @I83@
-1 WIFE @I788@
+1 WIFE @I789@
 1 CHIL @I84@
 1 CHIL @I86@
 0 @F69@ FAM
@@ -7712,7 +7723,7 @@
 1 CHIL @I111@
 0 @F86@ FAM
 1 HUSB @I102@
-1 WIFE @I790@
+1 WIFE @I791@
 1 CHIL @I143@
 0 @F87@ FAM
 1 HUSB @I102@
@@ -7730,7 +7741,7 @@
 1 WIFE @I439@
 0 @F91@ FAM
 1 HUSB @I109@
-1 WIFE @I719@
+1 WIFE @I720@
 1 CHIL @I132@
 1 CHIL @I133@
 1 CHIL @I134@
@@ -7768,10 +7779,10 @@
 1 HUSB @I126@
 1 WIFE @I125@
 0 @F100@ FAM
-1 HUSB @I731@
+1 HUSB @I732@
 1 WIFE @I129@
-1 CHIL @I730@
-1 CHIL @I732@
+1 CHIL @I731@
+1 CHIL @I733@
 0 @F101@ FAM
 1 HUSB @I220@
 1 WIFE @I221@
@@ -7890,13 +7901,13 @@
 1 CHIL @I177@
 0 @F122@ FAM
 1 HUSB @I176@
-1 WIFE @I746@
-1 CHIL @I745@
+1 WIFE @I747@
+1 CHIL @I746@
 0 @F123@ FAM
 1 HUSB @I179@
 1 WIFE @I231@
-1 CHIL @I711@
-1 CHIL @I736@
+1 CHIL @I712@
+1 CHIL @I737@
 0 @F124@ FAM
 1 HUSB @I180@
 1 WIFE @I181@
@@ -8181,52 +8192,51 @@
 1 HUSB @I544@
 1 CHIL @I686@
 0 @F181@ FAM
-1 HUSB @I712@
-1 WIFE @I711@
-1 CHIL @I710@
-1 CHIL @I713@
+1 HUSB @I713@
+1 WIFE @I712@
+1 CHIL @I711@
 1 CHIL @I714@
+1 CHIL @I715@
 0 @F182@ FAM
-1 HUSB @I710@
-1 WIFE @I844@
-1 CHIL @I859@
+1 HUSB @I711@
+1 WIFE @I845@
+1 CHIL @I860@
 0 @F183@ FAM
-1 HUSB @I715@
-1 WIFE @I717@
-1 CHIL @I772@
+1 HUSB @I716@
+1 WIFE @I718@
+1 CHIL @I773@
 0 @F184@ FAM
-1 HUSB @I715@
-1 CHIL @I716@
+1 HUSB @I716@
+1 CHIL @I717@
 0 @F185@ FAM
-1 HUSB @I769@
-1 WIFE @I771@
-1 CHIL @I718@
-1 CHIL @I770@
+1 HUSB @I770@
+1 WIFE @I772@
+1 CHIL @I719@
+1 CHIL @I771@
 0 @F186@ FAM
-1 HUSB @I720@
-1 WIFE @I722@
-1 CHIL @I721@
-1 CHIL @I723@
-1 CHIL @I724@
-0 @F187@ FAM
 1 HUSB @I721@
-1 WIFE @I725@
-1 CHIL @I726@
+1 WIFE @I723@
+1 CHIL @I722@
+1 CHIL @I724@
+1 CHIL @I725@
+0 @F187@ FAM
+1 HUSB @I722@
+1 WIFE @I726@
+1 CHIL @I727@
 0 @F188@ FAM
-1 HUSB @I723@
-1 WIFE @I728@
-0 @F189@ FAM
 1 HUSB @I724@
-1 WIFE @I727@
+1 WIFE @I729@
+0 @F189@ FAM
+1 HUSB @I725@
+1 WIFE @I728@
 0 @F190@ FAM
-1 HUSB @I729@
-1 WIFE @I734@
-1 CHIL @I733@
-1 CHIL @I735@
+1 HUSB @I730@
+1 WIFE @I735@
+1 CHIL @I734@
+1 CHIL @I736@
 0 @F191@ FAM
-1 HUSB @I732@
-1 WIFE @I779@
-1 CHIL @I780@
+1 HUSB @I733@
+1 WIFE @I780@
 1 CHIL @I781@
 1 CHIL @I782@
 1 CHIL @I783@
@@ -8234,112 +8244,113 @@
 1 CHIL @I785@
 1 CHIL @I786@
 1 CHIL @I787@
+1 CHIL @I788@
 0 @F192@ FAM
-1 HUSB @I736@
-1 WIFE @I737@
-1 CHIL @I738@
+1 HUSB @I737@
+1 WIFE @I738@
 1 CHIL @I739@
 1 CHIL @I740@
-0 @F193@ FAM
-1 HUSB @I741@
-1 WIFE @I742@
-1 CHIL @I737@
-1 CHIL @I743@
-0 @F194@ FAM
-1 HUSB @I744@
 1 CHIL @I741@
+0 @F193@ FAM
+1 HUSB @I742@
+1 WIFE @I743@
+1 CHIL @I738@
+1 CHIL @I744@
+0 @F194@ FAM
+1 HUSB @I745@
+1 CHIL @I742@
 0 @F195@ FAM
-1 HUSB @I747@
-1 WIFE @I745@
-0 @F196@ FAM
 1 HUSB @I748@
-1 WIFE @I750@
-1 CHIL @I747@
-1 CHIL @I749@
+1 WIFE @I746@
+0 @F196@ FAM
+1 HUSB @I749@
+1 WIFE @I751@
+1 CHIL @I748@
+1 CHIL @I750@
 0 @F197@ FAM
-1 HUSB @I757@
-1 WIFE @I760@
-1 CHIL @I759@
-1 CHIL @I761@
+1 HUSB @I758@
+1 WIFE @I761@
+1 CHIL @I760@
+1 CHIL @I762@
 0 @F198@ FAM
-1 HUSB @I765@
-1 WIFE @I766@
-1 CHIL @I767@
+1 HUSB @I766@
+1 WIFE @I767@
 1 CHIL @I768@
+1 CHIL @I769@
 0 @F199@ FAM
-1 HUSB @I773@
-1 WIFE @I772@
-1 CHIL @I774@
+1 HUSB @I774@
+1 WIFE @I773@
 1 CHIL @I775@
 1 CHIL @I776@
+1 CHIL @I777@
 0 @F200@ FAM
-1 HUSB @I791@
-1 WIFE @I797@
-1 CHIL @I798@
+1 HUSB @I792@
+1 WIFE @I798@
 1 CHIL @I799@
+1 CHIL @I800@
 0 @F201@ FAM
-1 HUSB @I793@
-1 WIFE @I802@
-1 CHIL @I803@
-1 CHIL @I804@
-0 @F202@ FAM
 1 HUSB @I794@
-1 WIFE @I805@
-1 CHIL @I806@
+1 WIFE @I803@
+1 CHIL @I804@
+1 CHIL @I805@
+0 @F202@ FAM
+1 HUSB @I795@
+1 WIFE @I806@
 1 CHIL @I807@
 1 CHIL @I808@
+1 CHIL @I809@
 0 @F203@ FAM
-1 HUSB @I795@
-1 WIFE @I809@
+1 HUSB @I796@
+1 WIFE @I810@
 0 @F204@ FAM
-1 HUSB @I819@
-1 WIFE @I798@
-1 CHIL @I821@
-0 @F205@ FAM
 1 HUSB @I820@
-1 WIFE @I798@
-1 CHIL @I822@
-0 @F206@ FAM
-1 HUSB @I823@
 1 WIFE @I799@
+1 CHIL @I822@
+0 @F205@ FAM
+1 HUSB @I821@
+1 WIFE @I799@
+1 CHIL @I823@
+0 @F206@ FAM
+1 HUSB @I824@
+1 WIFE @I800@
 0 @F207@ FAM
-1 HUSB @I800@
-1 WIFE @I824@
-1 CHIL @I825@
+1 HUSB @I801@
+1 WIFE @I825@
 1 CHIL @I826@
 1 CHIL @I827@
+1 CHIL @I828@
 0 @F208@ FAM
-1 HUSB @I828@
-1 WIFE @I801@
-1 CHIL @I829@
+1 HUSB @I829@
+1 WIFE @I802@
 1 CHIL @I830@
 1 CHIL @I831@
+1 CHIL @I832@
 0 @F209@ FAM
-1 HUSB @I832@
-1 WIFE @I803@
-1 CHIL @I833@
+1 HUSB @I833@
+1 WIFE @I804@
 1 CHIL @I834@
 1 CHIL @I835@
+1 CHIL @I836@
 0 @F210@ FAM
-1 HUSB @I836@
-1 WIFE @I804@
+1 HUSB @I837@
+1 WIFE @I805@
 0 @F211@ FAM
-1 HUSB @I806@
-1 WIFE @I815@
-1 CHIL @I816@
-0 @F212@ FAM
 1 HUSB @I807@
-1 WIFE @I817@
-1 CHIL @I818@
+1 WIFE @I816@
+1 CHIL @I817@
+0 @F212@ FAM
+1 HUSB @I808@
+1 WIFE @I818@
+1 CHIL @I819@
 0 @F213@ FAM
-1 HUSB @I814@
-1 WIFE @I808@
+1 HUSB @I815@
+1 WIFE @I809@
 0 @F214@ FAM
-1 HUSB @I846@
-1 WIFE @I845@
-1 CHIL @I844@
-1 CHIL @I848@
+1 HUSB @I847@
+1 WIFE @I846@
+1 CHIL @I845@
 1 CHIL @I849@
 1 CHIL @I850@
 1 CHIL @I851@
+1 CHIL @I852@
 0 TRLR
