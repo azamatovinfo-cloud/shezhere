@@ -87,7 +87,7 @@ svg text{font-family:var(--f-body)}
 .vlist button{text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .vlist .sub{font-size:.75rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><style>#posterov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#posterov[hidden]{display:none!important}</style><link rel="stylesheet" href="site.css?v=261224101202"></head><body class="pg-drevo">
+</style><style>#posterov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#posterov[hidden]{display:none!important}</style><link rel="stylesheet" href="site.css?v=261224101844"></head><body class="pg-drevo">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html" aria-current=page>Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
@@ -152,7 +152,7 @@ svg text{font-family:var(--f-body)}
   <div style="display:flex;justify-content:flex-end;padding:6px 10px;gap:8px;align-items:center"><span class="sub">Единое древо</span><button id="posterx" type="button">Закрыть ✕</button></div>
   <iframe id="posterif" title="Единое древо" style="flex:1;border:0;width:100%"></iframe>
 </div>
-<script>(function(){var D=fetch("data/tree.json?v=261224101202").then(function(r){if(!r.ok)throw r.status;return r.json();});
+<script>(function(){var D=fetch("data/tree.json?v=261224101844").then(function(r){if(!r.ok)throw r.status;return r.json();});
 window.claude={use:async function(n){if(n==="user")return {can:async function(){return false;}};
 if(n==="downloads")return {save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},60000);}};
 if(n!=="db")return null;var d;try{d=await D;}catch(e){return null;}
@@ -373,7 +373,7 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
   var pif=document.getElementById("posterif"),pov=document.getElementById("posterov");
   function sendPoster(){if(pov.hidden||!pif.contentWindow)return;var o={};P.forEach(function(v,k){o[k]=v;});try{pif.contentWindow.postMessage({type:"drevo-persons",persons:o},"*");}catch(e){}}
   window.addEventListener("message",function(ev){if(ev.source===pif.contentWindow&&ev.data&&ev.data.type==="drevo-poster-ready")sendPoster();});
-  document.getElementById("posterb").onclick=function(){pov.hidden=false;if(!pif.getAttribute("src"))pif.setAttribute("src","poster.html?v=261224101202");else sendPoster();};
+  document.getElementById("posterb").onclick=function(){pov.hidden=false;if(!pif.getAttribute("src"))pif.setAttribute("src","poster.html?v=261224101844");else sendPoster();};
   document.getElementById("posterx").onclick=function(){pov.hidden=true;};
   document.getElementById("vovb").onclick=function(){view.list=true;view.editing=null;panel();};
 
@@ -662,4 +662,4 @@ return {collection:function(){return {onSnapshot:function(f){setTimeout(function
 </script>
 
 
-<script src="site.js?v=261224101202"></script></body></html>
+<script src="site.js?v=261224101844"></script></body></html>
