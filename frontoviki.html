@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фронтовики 1-го Иткулова</title><meta name="description" content="207 участников Великой Отечественной войны из 1-го Иткулова"><meta property="og:title" content="Фронтовики 1-го Иткулова"><meta property="og:description" content="207 участников Великой Отечественной войны из 1-го Иткулова">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фронтовики 1-го Иткулова</title><meta name="description" content="208 участников Великой Отечественной войны из 1-го Иткулова"><meta property="og:title" content="Фронтовики 1-го Иткулова"><meta property="og:description" content="208 участников Великой Отечественной войны из 1-го Иткулова">
 <style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>
 /* Макет: книга памяти села — сверху итог в цифрах, затем портрет диаграммами, затем поимённый список. */
 :root{
@@ -66,8 +66,8 @@ td.n{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.8rem
 ul{margin:0;padding-left:1.2em}
 a{color:var(--bar)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="site.css?v=261225145356"></head><body class="pg-frontoviki">
-<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html" aria-current=page>Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
+</style><link rel="stylesheet" href="site.css?v=261225153106"></head><body class="pg-frontoviki">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html" aria-current=page>Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="izvestnye-lyudi.html">Известные люди</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
 
@@ -135,7 +135,7 @@ a{color:var(--bar)}
 (async function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
   var D;
-  try{D=await (await fetch("data/frontoviki.json?v=261225145356")).json();}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
+  try{D=await (await fetch("data/frontoviki.json?v=261225153106")).json();}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
   var sure=D.filter(function(o){return !o.uncertain_village;});
   function cnt(arr,f){var m={};arr.forEach(function(o){var k=f(o);if(k===null||k===undefined||k==="")return;m[k]=(m[k]||0)+1;});return m;}
   var fate=cnt(sure,function(o){return o.fate;});
@@ -196,4 +196,4 @@ a{color:var(--bar)}
 </script>
 
 
-<script src="site.js?v=261225145356"></script></body></html>
+<script src="site.js?v=261225153106"></script></body></html>
