@@ -16,7 +16,7 @@ main{padding:44px 20px 60px}h2{font:400 34px/1.15 Oranienbaum,Georgia,serif;colo
 .cd h3{margin:0 0 6px;font-size:19px;color:#1f5b45}.cd p{margin:0;color:#53615a;font-size:16px}.cd b{color:#1d2621}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px}.two p,.two li{max-width:60ch}.two p{margin:0 0 12px}ul{margin:0;padding-left:20px}li{margin-bottom:7px}main a:not(.cd){color:#1f5b45}
 footer{border-top:1px solid #c3cec7;padding:20px;color:#53615a;font-size:15px}
-</style><link rel="stylesheet" href="site.css?v=261225142546"></head><body class="pg-index">
+</style><link rel="stylesheet" href="site.css?v=261225145356"></head><body class="pg-index">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html" aria-current=page>Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html">Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 <div class="hero"><div class="in"><h1>Род Азаматовых и его сёла</h1>
@@ -27,14 +27,14 @@ footer{border-top:1px solid #c3cec7;padding:20px;color:#53615a;font-size:15px}
 <p>Записи переписей прочитаны с помощью ИИ со сканов ЦГИА Башкортостана. В них могут быть ошибки чтения, сомнительные места отмечены. Списки солдат и репрессированных составлены по открытым базам и неполны.</p>
 <p>У каждого человека в древе указаны источник и степень доказанности.</p>
 <p>Нашли ошибку, узнали родственника или хотите убрать данные о близком человеке? Напишите Байрасу Азаматову: <a href="https://www.instagram.com/bairas_azamat/" rel="noopener">@bairas_azamat</a>.</p></section>
-<section><h2>Скачать</h2><ul><li><a href="data/drevo.ged?v=261225142546" download>Древо в формате GEDCOM</a>, для программ родословных</li><li><a href="data/drevo.csv?v=261225142546" download>Древо таблицей</a></li><li><a href="data/revizii.csv?v=261225142546" download>Ревизские сказки</a></li><li><a href="data/perepis-1926.csv?v=261225142546" download>Перепись 1926 года</a></li><li><a href="data/frontoviki.csv?v=261225142546" download>Фронтовики</a></li><li><a href="data/geroi-tyla.csv?v=261225142546" download>Герои тыла</a></li><li><a href="data/repressirovannye.csv?v=261225142546" download>Репрессированные</a></li><li><a href="data/pervaya-mirovaya.csv?v=261225142546" download>Первая мировая</a></li></ul><p style="margin-top:12px">Таблицы в формате CSV открываются в Excel.</p></section></div></div></main>
+<section><h2>Скачать</h2><ul><li><a href="data/drevo.ged?v=261225145356" download>Древо в формате GEDCOM</a>, для программ родословных</li><li><a href="data/drevo.csv?v=261225145356" download>Древо таблицей</a></li><li><a href="data/revizii.csv?v=261225145356" download>Ревизские сказки</a></li><li><a href="data/perepis-1926.csv?v=261225145356" download>Перепись 1926 года</a></li><li><a href="data/frontoviki.csv?v=261225145356" download>Фронтовики</a></li><li><a href="data/geroi-tyla.csv?v=261225145356" download>Герои тыла</a></li><li><a href="data/repressirovannye.csv?v=261225145356" download>Репрессированные</a></li><li><a href="data/pervaya-mirovaya.csv?v=261225145356" download>Первая мировая</a></li></ul><p style="margin-top:12px">Таблицы в формате CSV открываются в Excel.</p></section></div></div></main>
 <footer><div class="in">Обновлено 25.12.2026</div></footer>
 <script>
 (function(){
 var S=[["Древо","drevo.html#"],["Ревизские сказки","revizii.html?q="],["Фронтовики","frontoviki.html?q="],["Репрессированные","repressirovannye.html?q="],["Первая мировая","pervaya-mirovaya.html?q="],["Перепись 1926","perepis-1926.html?q="],["Герои тыла","geroi-tyla.html?q="]];
 var q=document.getElementById("q"),box=document.getElementById("res"),D=null,fail=false;
 function norm(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[?«»"(),]/g," ").replace(/(^|\s)габд/g,"$1абд").replace(/мухамм/g,"мухам").replace(/мухамед|мухамад/g,"мухамет").replace(/[ьъ]/g,"");}
-fetch("data/search.json?v=261225142546").then(function(r){return r.json();}).then(function(d){D=d.map(function(x){return {x:x,s:" "+norm(x[0]+" "+x[4])};});go();}).catch(function(){fail=true;go();});
+fetch("data/search.json?v=261225145356").then(function(r){return r.json();}).then(function(d){D=d.map(function(x){return {x:x,s:" "+norm(x[0]+" "+x[4])};});go();}).catch(function(){fail=true;go();});
 function el(t,c){var e=document.createElement(t);if(c!=null)e.textContent=c;return e;}
 function go(){var w=norm(q.value).split(/\s+/).filter(Boolean);box.textContent="";if(w.join("").length<2){box.hidden=true;return;}box.hidden=false;
  if(!D){box.appendChild(el("p",fail?"Поиск не загрузился. Обновите страницу.":"Загружаю…"));return;}
@@ -47,4 +47,4 @@ q.addEventListener("input",go);go();
 })();
 </script>
 
-<script src="site.js?v=261225142546"></script></body></html>
+<script src="site.js?v=261225145356"></script></body></html>
