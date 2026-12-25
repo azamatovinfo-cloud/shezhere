@@ -88,7 +88,7 @@ td.id{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:
 ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .revrow{font-family:var(--f-mono);font-size:.8rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="site.css?v=261224101844"></head><body class="pg-shezhere">
+</style><link rel="stylesheet" href="site.css?v=261225104126"></head><body class="pg-shezhere">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html" aria-current=page>Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="frontoviki.html">Фронтовики</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
@@ -193,8 +193,8 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
   const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const chip=s=>s?`<span class="chip st-${esc(s)}">${esc(ST[s]||s)}</span>`:"";
   let D;
-  try{ D=await (await fetch("data/shezhere.json?v=261224101844")).json(); }
-  catch(e){ document.getElementById("ex").innerHTML='<p>Не удалось загрузить данные древа (data/shezhere.json?v=261224101844). Обновите страницу.</p>'; return; }
+  try{ D=await (await fetch("data/shezhere.json?v=261225104126")).json(); }
+  catch(e){ document.getElementById("ex").innerHTML='<p>Не удалось загрузить данные древа (data/shezhere.json?v=261225104126). Обновите страницу.</p>'; return; }
   const P=new Map(D.persons.map(p=>[p.id,p]));
   const par=new Map(), kids=new Map(), sp=new Map();
   for(const e of D.parents){ (par.get(e.c)||par.set(e.c,[]).get(e.c)).push(e); (kids.get(e.p)||kids.set(e.p,[]).get(e.p)).push(e); }
@@ -283,4 +283,4 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
 </script>
 
 
-<script src="site.js?v=261224101844"></script></body></html>
+<script src="site.js?v=261225104126"></script></body></html>
