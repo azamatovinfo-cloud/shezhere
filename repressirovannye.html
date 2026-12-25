@@ -66,7 +66,7 @@ tr.det td{background:var(--bg);font-size:.84rem}
 .notes li{max-width:80ch;margin-bottom:4px}
 ul{margin:0;padding-left:1.2em}
 a{color:var(--bar)}
-</style><link rel="stylesheet" href="site.css?v=261225153106"></head><body class="pg-repressirovannye">
+</style><link rel="stylesheet" href="site.css?v=261225155133"></head><body class="pg-repressirovannye">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html">Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html" aria-current=page>Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="izvestnye-lyudi.html">Известные люди</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
@@ -122,7 +122,7 @@ a{color:var(--bar)}
 (async function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
   var D, META;
-  try{var j=await (await fetch("data/repressirovannye.json?v=261225153106")).json();D=j.rows;META=j.meta;}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
+  try{var j=await (await fetch("data/repressirovannye.json?v=261225155133")).json();D=j.rows;META=j.meta;}catch(e){document.getElementById("tiles").innerHTML='<p>Не удалось загрузить данные. Обновите страницу.</p>';return;}
   function cnt(arr,f){var m={};arr.forEach(function(o){var k=f(o);if(k===null||k===undefined||k==="")return;m[k]=(m[k]||0)+1;});return m;}
   function plural(n,a,b,c){n=Math.abs(n);var d=n%10,h=n%100;return (d===1&&h!==11)?a:(d>=2&&d<=4&&(h<12||h>14))?b:c;}
   var kind=cnt(D,function(o){return o.kind;});
@@ -178,4 +178,4 @@ a{color:var(--bar)}
 </script>
 
 
-<script src="site.js?v=261225153106"></script></body></html>
+<script src="site.js?v=261225155133"></script></body></html>

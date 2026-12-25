@@ -70,7 +70,7 @@ h3{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--in
 .conf{font-family:var(--mono)}
 .legend{font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px}
 @media (prefers-reduced-motion:no-preference){.rec{transition:background .12s}}
-</style><link rel="stylesheet" href="site.css?v=261225153106"></head><body class="pg-revizii">
+</style><link rel="stylesheet" href="site.css?v=261225155133"></head><body class="pg-revizii">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html" aria-current=page>Ревизские сказки</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html">Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="izvestnye-lyudi.html">Известные люди</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 
@@ -221,7 +221,7 @@ addEventListener('pointerdown',function(){window.__tap=1;},true);
     if(h && byId.has(h)) select(h, false);
   }
 
-  fetch("data/revizii.json?v=261225153106").then(r => r.json()).then(js => {
+  fetch("data/revizii.json?v=261225155133").then(r => r.json()).then(js => {
     R = js.rows.map(a => { const o = {}; js.cols.forEach((k,i) => o[k] = a[i]); return o; });
     R.forEach(r => {
       r._s = norm([r.n, r.o, r.z, r.doc, r["var"], r.t, r.id, r.rk, r.note].join(" "));
@@ -242,4 +242,4 @@ addEventListener('pointerdown',function(){window.__tap=1;},true);
 </script>
 
 
-<script src="site.js?v=261225153106"></script></body></html>
+<script src="site.js?v=261225155133"></script></body></html>
