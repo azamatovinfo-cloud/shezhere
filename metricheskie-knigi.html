@@ -13,7 +13,7 @@ p{margin:0 0 10px;max-width:72ch}.mut{color:#53615a}
 th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e4eae6}th{font-size:14px;font-weight:600;color:#53615a;background:#f6f8f5}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td small{display:block;color:#53615a;font-size:14px}a{color:#1f5b45}
 .src{background:#fff;border:1px solid #c3cec7;border-radius:10px;padding:18px 20px}ul{margin:0;padding-left:20px}li{margin-bottom:7px;max-width:76ch}
-</style><link rel="stylesheet" href="site.css?v=261230013638"></head><body class="pg-metricheskie-knigi">
+</style><link rel="stylesheet" href="site.css?v=261230020633"></head><body class="pg-metricheskie-knigi">
 <nav class="sitenav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="drevo.html">Древо</a><a href="shezhere.html">Шежере</a><a href="revizii.html">Ревизские сказки</a><a href="metricheskie-knigi.html" aria-current=page>Метрические книги</a><a href="perepis-1926.html">Перепись 1926</a><a href="frontoviki.html">Фронтовики</a><a href="geroi-tyla.html">Герои тыла</a><a href="repressirovannye.html">Репрессированные</a><a href="pervaya-mirovaya.html">Первая мировая</a><a href="izvestnye-lyudi.html">Известные люди</a><a href="letopis.html">Летопись</a><a href="karta.html">Карта</a></nav>
 
 <div class="wrap">
@@ -29,7 +29,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td small{display:bl
 <li>Одно имя могли записать по-разному: Габделнасыр и Абдулнасыр, Гариф и Гарифулла, Вильдан и Уилдан.</li>
 <li>Знак «?» и пометка «чтение под вопросом» стоят там, где почерк не удалось разобрать уверенно. Большая часть записей прочитана один раз, ошибки возможны.</li>
 <li>Расшифровано с помощью ИИ в декабре 2026 года. Прежде чем опираться на запись, сверьте её с подлинником. Если увидели ошибку, напишите автору, контакт на главной странице.</li>
-<li>Скачать таблицу целиком: <a href="data/metricheskie-knigi.csv?v=261230013638">CSV</a>.</li>
+<li>Скачать таблицу целиком: <a href="data/metricheskie-knigi.csv?v=261230020633">CSV</a>.</li>
 </ul></section></div>
 <script>
 (function(){var D=[],K=[["Р","рождений"],["Б","браков"],["В","разводов"],["У","умерших"]],sel=null,lim=100,g=function(i){return document.getElementById(i);},q=g("q"),y=g("y"),tb=g("tb"),tr=g("tr"),tiles=g("tiles"),more=g("more");
@@ -41,9 +41,9 @@ more.hidden=a.length<=lim;g("cnt").textContent=a.length?"Найдено: "+a.len
 function re(){lim=100;draw();}
 q.addEventListener("input",re);y.addEventListener("input",re);tr.addEventListener("change",re);more.addEventListener("click",function(){lim+=200;draw();});
 g("cnt").textContent="Загружаю записи";
-fetch("data/metriki.json?v=261230013638?v=261230013638").then(function(r){return r.json();}).then(function(d){D=d;D.forEach(function(r){r.s=" "+norm(r[3]+" "+r[4]+" "+r[8]);});
+fetch("data/metriki.json?v=261230020633?v=261230020633").then(function(r){return r.json();}).then(function(d){D=d;D.forEach(function(r){r.s=" "+norm(r[3]+" "+r[4]+" "+r[8]);});
 K.forEach(function(v){var b=el("button",null,"tile");b.type="button";b.setAttribute("aria-pressed","false");b.appendChild(el("b",D.filter(function(r){return r[0]===v[0];}).length));b.appendChild(el("span",v[1]));b.onclick=function(){sel=sel===v[0]?null:v[0];[].forEach.call(tiles.children,function(x,i){x.setAttribute("aria-pressed",String(K[i][0]===sel));});re();};tiles.appendChild(b);});
 var h=decodeURIComponent(location.hash.slice(1));if(h)q.value=h;draw();}).catch(function(){g("cnt").textContent="Не удалось загрузить записи. Обновите страницу.";});})();
 </script>
 
-<script src="site.js?v=261230013638"></script></body></html>
+<script src="site.js?v=261230020633"></script></body></html>
